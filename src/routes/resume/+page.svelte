@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import { FileText } from "lucide-svelte";
+  import { Download, FileText } from "lucide-svelte";
+  import { fade } from "svelte/transition";
 
   import Seo from "$lib/components/Seo.svelte";
   import Workplace from "./Workplace.svelte";
@@ -34,6 +35,8 @@
     },
   ];
 
+  let scrollY = 0;
+
   let codeforcesRating: number | null = null;
   let codeforcesRank: string | null = null;
   onMount(async () => {
@@ -56,6 +59,21 @@
   title="Sumit Kumar – Resume"
   description="Final-year CS undergrad at IIT Kharagpur. Building systems, databases, compilers, and things I get too invested in."
 />
+
+<svelte:window bind:scrollY />
+
+{#if scrollY > 400}
+  <a
+    class="sticky-pdf"
+    rel="external"
+    target="_blank"
+    href="/assets/pdf/resume/Resume_Sumit_Kumar_IITKGP.pdf"
+    transition:fade={{ duration: 150 }}
+  >
+    <Download size={16} strokeWidth={1.8} />
+    Resume (PDF)
+  </a>
+{/if}
 
 <section class="layout-md pt-12">
   <a
@@ -315,6 +333,10 @@
     </div>
     <p class="byline">Class XII (CBSE), 94.2% - Class X (CBSE), 96.6%</p>
   </div>
+</section>
+
+<section class="layout-md py-12 courses">
+  <h2 class="heading2">Coursework</h2>
 
   <h4 class="font-medium mt-4 mb-1">Core CS & Systems:</h4>
   <ul>
@@ -465,6 +487,21 @@
 
   .byline {
     @apply font-serif italic;
+  }
+
+  .courses ul {
+    @apply sm:columns-2 gap-x-8;
+  }
+
+  .courses li {
+    @apply break-inside-avoid;
+  }
+
+  .sticky-pdf {
+    @apply fixed bottom-4 right-4 z-20 inline-flex items-center gap-1.5;
+    @apply text-sm font-medium text-black bg-white border border-neutral-300;
+    @apply rounded-full px-3.5 py-2 shadow-md;
+    @apply hover:bg-neutral-100 hover:border-neutral-400 transition-colors;
   }
 
   .resume-btn {
