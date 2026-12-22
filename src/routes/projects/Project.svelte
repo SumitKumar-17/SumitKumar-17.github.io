@@ -2,6 +2,7 @@
   import { ExternalLink, Star } from "lucide-svelte";
 
   import GithubIcon from "$lib/components/GithubIcon.svelte";
+  import type { RepoInfo } from "$lib/github";
   import Lightbox from "$lib/components/Lightbox.svelte";
   import Markdown from "$lib/components/Markdown.svelte";
   import { formatTime } from "$lib/utils";
@@ -20,7 +21,7 @@
 
   export let data: Project;
   export let images: Record<string, string>;
-  export let stars: Record<string, number> | null = null;
+  export let repoInfo: RepoInfo | null = null;
 
   $: allImages = [data.image, ...(data.subimages ?? [])].filter(
     (name): name is string => Boolean(name)
@@ -43,7 +44,8 @@
 
 <!-- Stars and tags (pill bar) -->
 <div class="flex flex-wrap mb-1">
-  {#if data.repo}
+  {#if data.repo && repoInfo && repoInfo[data.repo] !== null}
+    {@const count = repoInfo[data.repo]}
     <a
       class="pill hover:!bg-neutral-200 transition-colors"
       href="https://github.com/{data.repo}"
@@ -60,8 +62,8 @@
       rel="noreferrer"
     >
       <Star size={14} class="fill-current" />
-      {#if stars?.[data.repo] !== undefined}
-        <span class="ml-1">{stars[data.repo].toLocaleString()}</span>
+      {#if typeof count === "number"}
+        <span class="ml-1">{count.toLocaleString()}</span>
       {:else}
         <span>&ZeroWidthSpace;</span>
       {/if}

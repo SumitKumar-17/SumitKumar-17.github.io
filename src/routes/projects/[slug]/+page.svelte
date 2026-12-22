@@ -2,6 +2,7 @@
   import { onMount } from "svelte";
 
   import Seo from "$lib/components/Seo.svelte";
+  import { loadRepoInfo, type RepoInfo } from "$lib/github";
   import Project from "../Project.svelte";
   import type { PageData } from "./$types";
 
@@ -26,17 +27,10 @@
       .filter((name): name is string => Boolean(name))
       .find((name) => /\.(png|jpe?g|webp)$/i.test(name)) ?? null;
 
-  let stars: Record<string, number> | null = null;
+  // null while loading; the GitHub link and stars only show for public repos.
+  let repoInfo: RepoInfo | null = null;
   onMount(async () => {
-    const resp = await fetch(
-      "https://api.github.com/users/SumitKumar-17/repos?per_page=100"
-    );
-    const repos = await resp.json();
-    const map: Record<string, number> = {};
-    for (const obj of repos) {
-      map[obj.full_name] = obj.stargazers_count;
-    }
-    stars = map;
+    repoInfo = await loadRepoInfo([project.repo]);
   });
 </script>
 
@@ -51,5 +45,5 @@
     <a class="link" href="/projects">← Back to projects</a>
   </p>
 
-  <Project data={project} {images} {stars} />
+  <Project data={project} {images} {repoInfo} />
 </section>
