@@ -303,8 +303,9 @@
     </div>
     <p class="byline">
       5-year Dual Degree (B.Tech + M.Tech) in Computer Science and Engineering -
-      CGPA 8.82/10
+      CGPA 8.93/10
     </p>
+    <p class="byline">Micro Specialisation in Entrepreneurship and Innovation</p>
   </div>
 
   <div class="mb-4">
@@ -322,6 +323,8 @@
     <li>Algorithms I & II</li>
     <li>Computer Organization and Architecture</li>
     <li>High Performance Computer Architecture</li>
+    <li>Advanced Database Systems</li>
+    <li>Design Optimization of Computing Systems</li>
     <li>Compilers</li>
     <li>Formal Language and Automata Theory</li>
     <li>Switching Circuits and Logic Design</li>
@@ -338,6 +341,7 @@
     <li>Machine Learning</li>
     <li>Statistical Learning Theory</li>
     <li>Information Retrieval</li>
+    <li>Scalable Data Mining</li>
     <li>AI and Ethics</li>
     <li>Application of Machine Learning in Biological Systems</li>
     <li>Ubiquitous Computing</li>
@@ -366,6 +370,7 @@
     <li>Entrepreneurship Essentials</li>
     <li>Small Business Development</li>
     <li>Technopreneurial Marketing</li>
+    <li>Special Topics in Entrepreneurship</li>
     <li>Positive Psychology</li>
     <li>Engineering Drawing and Computer Graphics</li>
   </ul>
