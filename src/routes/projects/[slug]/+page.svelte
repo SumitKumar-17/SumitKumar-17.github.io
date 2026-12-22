@@ -21,6 +21,11 @@
     ])
   );
 
+  $: previewImage =
+    [project.image, ...(project.subimages ?? [])]
+      .filter((name): name is string => Boolean(name))
+      .find((name) => /\.(png|jpe?g|webp)$/i.test(name)) ?? null;
+
   let stars: Record<string, number> | null = null;
   onMount(async () => {
     const resp = await fetch(
@@ -35,7 +40,11 @@
   });
 </script>
 
-<Seo title="{project.title} – Sumit Kumar" description={project.lead} />
+<Seo
+  title="{project.title} – Sumit Kumar"
+  description={project.lead}
+  image={previewImage ? images[previewImage] : null}
+/>
 
 <section class="layout-md py-12">
   <p class="mb-6">

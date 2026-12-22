@@ -63,6 +63,16 @@
   });
 
   let sortOrder: "date" | "stars" = "date";
+
+  let query = "";
+  $: q = query.trim().toLowerCase();
+  $: shownProjects = (sortOrder === "date" ? projectsByDate : projectsByStars).filter(
+    (id) =>
+      !q ||
+      `${projects[id].title} ${projects[id].lead} ${(projects[id].topics ?? []).join(" ")}`
+        .toLowerCase()
+        .includes(q)
+  );
 </script>
 
 <Seo
@@ -124,13 +134,26 @@
       <Star size={18} strokeWidth={1.8} class="mr-1.5" /> by Stars
     </button>
   </div>
+  <div class="layout-md mt-4">
+    <input
+      type="search"
+      bind:value={query}
+      placeholder="Search projects by name, topic or tech"
+      aria-label="Search projects"
+      class="search"
+    />
+  </div>
 </div>
 
-{#each sortOrder === "date" ? projectsByDate : projectsByStars as id (id)}
+{#each shownProjects as id (id)}
   <section class="py-10">
     <div class="mx-auto max-w-[1152px] px-4 sm:px-6">
       <ProjectTeaser data={projects[id]} slug={slugOf(id)} {images} {stars} />
     </div>
+  </section>
+{:else}
+  <section class="layout-md py-12">
+    <p class="text-neutral-500">No projects match "{query}".</p>
   </section>
 {/each}
 
@@ -142,5 +165,10 @@
 
   button.active {
     @apply text-black;
+  }
+
+  .search {
+    @apply w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-base;
+    @apply placeholder:text-neutral-400 focus:outline-none focus:border-neutral-500;
   }
 </style>
