@@ -11,6 +11,7 @@
 
   import Header from "$lib/components/Header.svelte";
   import Footer from "$lib/components/Footer.svelte";
+  import BackToTop from "$lib/components/BackToTop.svelte";
   import type { LayoutData } from "./$types";
 
   export let data: LayoutData;
@@ -42,3 +43,4 @@
 {/if}
 
 <Footer />
+<BackToTop />

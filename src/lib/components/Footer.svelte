@@ -2,9 +2,9 @@
 
 <footer class="layout-md mt-20 text-lg flex flex-col">
   <div class="row">
-    <span>Twitter</span>
+    <span>X</span>
     <hr />
-    <a class="link" href="https://twitter.com/SumitK371">@SumitK371</a>
+    <a class="link" href="https://x.com/SumitK371">@SumitK371</a>
   </div>
   <div class="row">
     <span>GitHub</span>

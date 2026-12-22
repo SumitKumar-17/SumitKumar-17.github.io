@@ -142,7 +142,11 @@
   <div class="space-y-5">
     <img
       alt="A black-and-white photograph of the Howrah Bridge across the Hooghly river in Kolkata"
-      src="/assets/images/site/kolkata-landscape.png"
+      src="/assets/images/site/kolkata-landscape.webp"
+      width="1200"
+      height="628"
+      loading="lazy"
+      decoding="async"
     />
   </div>
 </div>
