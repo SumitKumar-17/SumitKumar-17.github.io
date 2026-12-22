@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tick } from "svelte";
   import { marked, type Tokens } from "marked";
   import hljs from "highlight.js/lib/core";
   import bash from "highlight.js/lib/languages/bash";
@@ -19,6 +20,15 @@
   import xml from "highlight.js/lib/languages/xml";
   import yaml from "highlight.js/lib/languages/yaml";
   import "highlight.js/styles/github.css";
+
+  import Lightbox from "$lib/components/Lightbox.svelte";
+
+  const escapeHtml = (text: string) =>
+    text
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
 
   export let source: string;
 
@@ -70,9 +80,19 @@
           language && hljs.getLanguage(language)
             ? { value: hljs.highlight(text, { language }).value, language }
             : hljs.highlightAuto(text);
-        return `<pre><code class="hljs language-${
+        return `<div class="code-block"><button type="button" class="copy-btn" aria-label="Copy code">Copy</button><pre><code class="hljs language-${
           resolved ?? "plaintext"
-        }">${value}</code></pre>`;
+        }">${value}</code></pre></div>`;
+      },
+      // A title (![alt](src "caption")) becomes a visible caption. Plain spans
+      // rather than <figure>, because marked wraps images in a <p>.
+      image({ href, title, text }: Tokens.Image) {
+        const img = `<img src="${href}" alt="${escapeHtml(
+          text
+        )}" loading="lazy" decoding="async" class="zoomable">`;
+        return title
+          ? `${img}<span class="img-caption">${escapeHtml(title)}</span>`
+          : img;
       },
     },
   });
@@ -83,11 +103,46 @@
     /<table>[\s\S]*?<\/table>/g,
     (match) => `<div class="table-wrap">${match}</div>`
   );
+
+  let root: HTMLElement;
+  let lightbox: Lightbox;
+  let lightboxImages: { src: string; alt: string }[] = [];
+
+  async function onClick(e: MouseEvent) {
+    const target = e.target as HTMLElement;
+
+    const copyButton = target.closest<HTMLButtonElement>("button.copy-btn");
+    if (copyButton) {
+      const code = copyButton.parentElement?.querySelector("code")?.textContent;
+      try {
+        await navigator.clipboard.writeText(code ?? "");
+        copyButton.textContent = "Copied";
+      } catch {
+        copyButton.textContent = "Press Ctrl+C";
+      }
+      setTimeout(() => (copyButton.textContent = "Copy"), 1500);
+      return;
+    }
+
+    const image = target.closest<HTMLImageElement>("img.zoomable");
+    if (image) {
+      const all = [...root.querySelectorAll<HTMLImageElement>("img.zoomable")];
+      lightboxImages = all.map((img) => ({
+        src: img.currentSrc || img.src,
+        alt: img.alt,
+      }));
+      await tick();
+      lightbox.open(all.indexOf(image));
+    }
+  }
 </script>
 
-<div class="md-output">
+<!-- Click delegation for the copy buttons and image zoom inside the rendered HTML. -->
+<div class="md-output" bind:this={root} on:click={onClick} role="presentation">
   {@html html}
 </div>
+
+<Lightbox bind:this={lightbox} images={lightboxImages} />
 
 <style lang="postcss">
   @reference "../../app.css";
@@ -151,6 +206,39 @@
 
   .md-output :global(img) {
     @apply rounded-md my-4;
+  }
+
+  .md-output :global(img.zoomable) {
+    @apply cursor-zoom-in;
+  }
+
+  .md-output :global(.img-caption) {
+    @apply block text-sm text-neutral-500 text-center -mt-2 mb-4;
+  }
+
+  .md-output :global(.code-block) {
+    @apply relative my-4;
+  }
+
+  .md-output :global(.code-block pre) {
+    @apply my-0;
+  }
+
+  .md-output :global(.copy-btn) {
+    @apply absolute top-2 right-2 text-xs font-medium px-2 py-1 rounded;
+    @apply bg-white/90 text-neutral-600 border border-neutral-200 cursor-pointer;
+    @apply opacity-0 transition-opacity hover:text-black;
+  }
+
+  .md-output :global(.code-block:hover .copy-btn),
+  .md-output :global(.copy-btn:focus-visible) {
+    @apply opacity-100;
+  }
+
+  @media (hover: none) {
+    .md-output :global(.copy-btn) {
+      @apply opacity-100;
+    }
   }
 
   .md-output :global(pre) {
