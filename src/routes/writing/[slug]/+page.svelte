@@ -6,9 +6,18 @@
 
   export let data: PageData;
   $: post = data.post;
+  // First raster image in the post (SVGs can't be used for link previews).
+  $: previewImage =
+    post.content?.match(/!\[[^\]]*\]\(([^)\s]+\.(?:png|jpe?g|webp))/i)?.[1] ??
+    null;
 </script>
 
-<Seo title="{post.title} – Sumit Kumar" description={post.lead} />
+<Seo
+  title="{post.title} – Sumit Kumar"
+  description={post.lead}
+  image={previewImage}
+  type="article"
+/>
 
 <section class="layout-md py-12">
   <p class="mb-6">

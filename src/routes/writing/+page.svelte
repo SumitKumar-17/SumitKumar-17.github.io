@@ -34,6 +34,21 @@
     postsByTopic[topic].push(post);
   }
 
+  let query = "";
+  $: q = query.trim().toLowerCase();
+  $: visibleByTopic = topicOrder
+    .map((topic) => ({
+      topic,
+      posts: postsByTopic[topic].filter(
+        (post) =>
+          !q ||
+          `${post.data.title} ${post.data.lead} ${topic}`
+            .toLowerCase()
+            .includes(q)
+      ),
+    }))
+    .filter((group) => group.posts.length > 0);
+
   const rawAcademicWriting = import.meta.glob("../../academic-writing/*.md", {
     eager: true,
   }) as Record<string, any>;
@@ -56,8 +71,30 @@
   description="Notes, tutorials, and academic writing on databases, deployment, and everything else I get nerd-sniped by."
 />
 
-{#each topicOrder as topic}
-  <BlogSection title={topic} posts={postsByTopic[topic]} />
+<section class="layout-md pt-12">
+  <input
+    type="search"
+    bind:value={query}
+    placeholder="Search posts"
+    aria-label="Search posts"
+    class="search"
+  />
+</section>
+
+{#each visibleByTopic as group (group.topic)}
+  <BlogSection title={group.topic} posts={group.posts} />
+{:else}
+  <section class="layout-md py-12">
+    <p class="text-neutral-500">No posts match "{query}".</p>
+  </section>
 {/each}
 
 <AcademicWritingSection title="Academic Writing" entries={academicWriting} />
+
+<style lang="postcss">
+  @reference "../../app.css";
+  .search {
+    @apply w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-base;
+    @apply placeholder:text-neutral-400 focus:outline-none focus:border-neutral-500;
+  }
+</style>
