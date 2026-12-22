@@ -94,9 +94,9 @@
   </p>
 </section>
 
-<div class="bg-gray-900 text-neutral-200 dark">
+<div class="bg-neutral-50 border-y border-neutral-200">
   <section class="layout-md py-12">
-    <h2 class="heading2 text-white">Table of Contents</h2>
+    <h2 class="heading2">Table of Contents</h2>
     <ul class="sm:columns-2">
       {#each projectsByTitle as id (id)}
         <li>
