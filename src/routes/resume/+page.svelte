@@ -426,7 +426,7 @@
   </div>
 
   <div class="mb-4">
-    <h3 class="font-medium mb-1">Spoken Languages:</h3>
+    <h3 class="font-medium mb-1">Languages:</h3>
     <p>English, Hindi, German</p>
   </div>
 </section>
