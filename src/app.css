@@ -9,9 +9,8 @@
 
 @layer components {
   .link {
-    @apply underline underline-offset-[3px] decoration-neutral-400 dark:decoration-neutral-500;
+    @apply underline underline-offset-[3px] decoration-neutral-400;
     @apply hover:text-black hover:decoration-black transition-colors;
-    @apply dark:hover:text-white dark:hover:decoration-white;
   }
 
   .layout-md {
@@ -23,18 +22,17 @@
   }
 }
 
+/* Light mode only: pin the scheme and set an explicit canvas so OS dark mode
+   and browser "auto dark" can never turn the page black-on-black. */
 html {
-  @apply motion-safe:scroll-smooth;
+  @apply motion-safe:scroll-smooth bg-white;
+  color-scheme: light;
 }
 
 body {
-  @apply /* antialiased */ py-12 sm:py-24 md:py-32 text-neutral-700;
+  @apply /* antialiased */ py-12 sm:py-24 md:py-32 text-neutral-700 bg-white;
 }
 
 ::selection {
-  @apply bg-neutral-200 dark:bg-neutral-600;
-}
-
-.dark {
-  color-scheme: dark;
+  @apply bg-neutral-200;
 }
