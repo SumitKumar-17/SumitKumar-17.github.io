@@ -2,6 +2,7 @@
   import { ArrowUpRight, ExternalLink, Star } from "lucide-svelte";
 
   import GithubIcon from "$lib/components/GithubIcon.svelte";
+  import type { RepoInfo } from "$lib/github";
   import { formatTime } from "$lib/utils";
 
   type ProjectMeta = {
@@ -18,7 +19,7 @@
   export let data: ProjectMeta;
   export let slug: string;
   export let images: Record<string, string>;
-  export let stars: Record<string, number> | null = null;
+  export let repoInfo: RepoInfo | null = null;
 
   // A quick plaintext-ish excerpt of the writeup's first paragraph. This card
   // uses a "stretched link" (an absolutely-positioned <a> covering the whole
@@ -56,7 +57,8 @@
   </h3>
 
   <div class="flex flex-wrap mb-1">
-    {#if data.repo}
+      {#if data.repo && repoInfo && repoInfo[data.repo] !== null}
+      {@const count = repoInfo[data.repo]}
       <a
         class="pill relative z-10 hover:!bg-neutral-200 transition-colors"
         href="https://github.com/{data.repo}"
@@ -68,8 +70,8 @@
       </a>
       <span class="pill">
         <Star size={14} class="fill-current" />
-        {#if stars?.[data.repo] !== undefined}
-          <span class="ml-1">{stars[data.repo].toLocaleString()}</span>
+        {#if typeof count === "number"}
+          <span class="ml-1">{count.toLocaleString()}</span>
         {:else}
           <span>&ZeroWidthSpace;</span>
         {/if}

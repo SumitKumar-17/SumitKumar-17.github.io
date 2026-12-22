@@ -3,6 +3,7 @@
   import { CalendarDays, Star } from "lucide-svelte";
 
   import Seo from "$lib/components/Seo.svelte";
+  import { loadRepoInfo, type RepoInfo } from "$lib/github";
   import { isVisible } from "$lib/utils";
   import ProjectTeaser from "./ProjectTeaser.svelte";
 
@@ -44,21 +45,17 @@
     return titleA < titleB ? -1 : titleA > titleB ? 1 : 0;
   });
 
-  let stars: Record<string, number> | null = null;
+  // null while loading; the GitHub link and stars only show for public repos.
+  let repoInfo: RepoInfo | null = null;
   onMount(async () => {
-    const resp = await fetch(
-      "https://api.github.com/users/SumitKumar-17/repos?per_page=100"
+    repoInfo = await loadRepoInfo(
+      Object.values(projects).map((project: any) => project.repo)
     );
-    const repos = await resp.json();
-    stars = {};
-    for (const obj of repos) {
-      stars[obj.full_name] = obj.stargazers_count;
-    }
   });
 
   $: projectsByStars = [...projectsByTitle].sort((a, b) => {
-    const starsA = stars?.[projects[a].repo] ?? 0;
-    const starsB = stars?.[projects[b].repo] ?? 0;
+    const starsA = repoInfo?.[projects[a].repo] ?? 0;
+    const starsB = repoInfo?.[projects[b].repo] ?? 0;
     return starsB - starsA;
   });
 
@@ -148,7 +145,7 @@
 {#each shownProjects as id (id)}
   <section class="py-10">
     <div class="mx-auto max-w-[1152px] px-4 sm:px-6">
-      <ProjectTeaser data={projects[id]} slug={slugOf(id)} {images} {stars} />
+      <ProjectTeaser data={projects[id]} slug={slugOf(id)} {images} {repoInfo} />
     </div>
   </section>
 {:else}
