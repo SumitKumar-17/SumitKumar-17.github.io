@@ -402,7 +402,7 @@
   <h2 class="heading2">Skills</h2>
 
   <div class="mb-4">
-    <h3 class="font-medium mb-1">Languages:</h3>
+    <h3 class="font-medium mb-1">Programming Languages:</h3>
     <p>
       C/C++, Rust, Go, Elixir, Python, TypeScript, JavaScript, Bash, Awk,
       Verilog, SQL
@@ -423,6 +423,11 @@
       Docker, Kubernetes, Redis, MongoDB, Postgres, AWS, Azure, Git, Databricks,
       Linux Kernel, Raspberry Pi
     </p>
+  </div>
+
+  <div class="mb-4">
+    <h3 class="font-medium mb-1">Spoken Languages:</h3>
+    <p>English, Hindi, German</p>
   </div>
 </section>
 
