@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Plain-text summary for AI assistants and crawlers
+# https://sumitkumar-17.github.io/llms.txt
+
+Sitemap: https://sumitkumar-17.github.io/sitemap.xml
