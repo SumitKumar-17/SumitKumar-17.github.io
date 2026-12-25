@@ -2,7 +2,6 @@
   import { ArrowUpRight } from "lucide-svelte";
 
   import Seo from "$lib/components/Seo.svelte";
-  import oss from "$lib/oss.json";
 
   const featuredProjects = [
     {
@@ -30,21 +29,6 @@
       href: "/projects/mini-risc-processor",
       desc: "pipelined RISC processor in Verilog, run on an FPGA",
     },
-  ];
-
-  // Orgs with merged work, most recent first.
-  const openSource = [
-    { name: "LiveKit", desc: "fixes in the WHIP ingest and RTC server paths" },
-    {
-      name: "Ubicloud",
-      desc: "GitHub Actions runner quotas, host filtering and end-to-end tests",
-    },
-    {
-      name: "Supabase",
-      desc: "typed JWT claims, a storage exists() fix and ETL docs",
-    },
-    { name: "PeerDB", desc: "ClickHouse replication path fix" },
-    { name: "NixOS", desc: "a clearer rke2 module validation error in nixpkgs" },
   ];
 </script>
 
@@ -107,26 +91,11 @@
     {/each}
   </div>
 
-  <div class="leading-snug space-y-4">
-    <p class="pb-2">Open source:</p>
-
-    {#each openSource as org}
-      <a class="project-pair" href="/oss">
-        <div class="text-black font-medium">
-          {org.name}
-          <ArrowUpRight size={18} class="inline text-neutral-400" />
-        </div>
-        <div>
-          <p>{org.desc}</p>
-        </div>
-      </a>
-    {/each}
-
+  <div class="space-y-2">
+    <p class="text-black font-semibold">Open source</p>
     <p>
-      <a class="link" href="/oss"
-        >All pull requests: {oss.merged.length} merged, {oss.open.length} in
-        review</a
-      >
+      Merged pull requests in LiveKit, Ubicloud, Supabase, PeerDB and NixOS.
+      <a class="link" href="/oss">See them all</a>.
     </p>
   </div>
 
