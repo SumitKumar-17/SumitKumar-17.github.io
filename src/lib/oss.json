@@ -2,6 +2,22 @@
   "updated": "2026-12-25",
   "merged": [
     {
+      "org": "ClickHouse",
+      "repo": "ClickHouse/pg_clickhouse",
+      "number": 635,
+      "title": "Fix date arithmetic with computed intervals",
+      "url": "https://github.com/ClickHouse/pg_clickhouse/pull/635",
+      "date": "2026-12-25"
+    },
+    {
+      "org": "ClickHouse",
+      "repo": "ClickHouse/pg_clickhouse",
+      "number": 634,
+      "title": "Don't send the built-in settings with INSERT",
+      "url": "https://github.com/ClickHouse/pg_clickhouse/pull/634",
+      "date": "2026-12-25"
+    },
+    {
       "org": "LiveKit",
       "repo": "livekit/livekit",
       "number": 5154,
@@ -100,6 +116,14 @@
     }
   ],
   "open": [
+    {
+      "org": "Git",
+      "repo": "gitgitgadget/git",
+      "number": 2397,
+      "title": "rm: avoid rereading trees for every path",
+      "url": "https://github.com/gitgitgadget/git/pull/2397",
+      "date": "2026-12-25"
+    },
     {
       "org": "ClickHouse",
       "repo": "ClickHouse/pg_clickhouse",
@@ -258,22 +282,6 @@
       "number": 1370,
       "title": "test(minimum): cover exclusiveMinimum alongside a smaller minimum",
       "url": "https://github.com/json-schema-org/JSON-Schema-Test-Suite/pull/1370",
-      "date": "2026-12-24"
-    },
-    {
-      "org": "ClickHouse",
-      "repo": "ClickHouse/pg_clickhouse",
-      "number": 635,
-      "title": "Fix date arithmetic with computed intervals",
-      "url": "https://github.com/ClickHouse/pg_clickhouse/pull/635",
-      "date": "2026-12-24"
-    },
-    {
-      "org": "ClickHouse",
-      "repo": "ClickHouse/pg_clickhouse",
-      "number": 634,
-      "title": "Don't send the built-in settings with INSERT",
-      "url": "https://github.com/ClickHouse/pg_clickhouse/pull/634",
       "date": "2026-12-24"
     },
     {
