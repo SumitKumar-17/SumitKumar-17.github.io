@@ -121,6 +121,31 @@ const closed = listed(
   (id) => CLOSED_REASONS[id],
 );
 
+// FFmpeg takes pull requests on its own Forgejo server, not on GitHub.
+async function addFFmpeg() {
+  const resp = await fetch(
+    `https://code.ffmpeg.org/api/v1/repos/FFmpeg/FFmpeg/issues?type=pulls&state=all&created_by=${AUTHOR}&limit=50`,
+  );
+  if (!resp.ok) throw new Error(`code.ffmpeg.org: ${resp.status}`);
+
+  for (const pr of await resp.json()) {
+    const [list, date] = pr.pull_request.merged
+      ? [merged, pr.pull_request.merged_at]
+      : pr.state === "closed"
+        ? [closed, pr.closed_at]
+        : [unfinished(pr) ? progress : open, pr.created_at];
+    list.push({
+      org: "FFmpeg",
+      repo: "FFmpeg/FFmpeg",
+      number: pr.number,
+      title: pr.title,
+      url: pr.html_url,
+      date: date.slice(0, 10),
+    });
+  }
+}
+await addFFmpeg();
+
 const newestFirst = (a, b) =>
   b.date.localeCompare(a.date) || b.number - a.number;
 

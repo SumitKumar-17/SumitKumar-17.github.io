@@ -125,6 +125,46 @@
       "date": "2026-12-24"
     },
     {
+      "org": "FFmpeg",
+      "repo": "FFmpeg/FFmpeg",
+      "number": 27205,
+      "title": "avfilter/formats: fix channel layout compaction in merge",
+      "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/27205",
+      "date": "2026-12-24"
+    },
+    {
+      "org": "FFmpeg",
+      "repo": "FFmpeg/FFmpeg",
+      "number": 27204,
+      "title": "avcodec/diracdsp: step by two in DIRAC_WEIGHT()",
+      "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/27204",
+      "date": "2026-12-24"
+    },
+    {
+      "org": "FFmpeg",
+      "repo": "FFmpeg/FFmpeg",
+      "number": 27203,
+      "title": "fftools/ffmpeg_mux_init: fix swapped arguments to sch_mux_stream_buffering()",
+      "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/27203",
+      "date": "2026-12-24"
+    },
+    {
+      "org": "FFmpeg",
+      "repo": "FFmpeg/FFmpeg",
+      "number": 27202,
+      "title": "avfilter: check the channels option parse result",
+      "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/27202",
+      "date": "2026-12-24"
+    },
+    {
+      "org": "FFmpeg",
+      "repo": "FFmpeg/FFmpeg",
+      "number": 27201,
+      "title": "avcodec/fflcms2: fix testramp entry 6",
+      "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/27201",
+      "date": "2026-12-24"
+    },
+    {
       "org": "Pipecat",
       "repo": "pipecat-ai/pipecat",
       "number": 7663,
