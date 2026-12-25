@@ -125,7 +125,8 @@
         class="link"
         href="https://github.com/search?q=org%3ANixOS+author%3ASumitKumar-17&type=pullrequests"
         >NixOS</a
-      >, among other things.
+      >, among other things. The
+      <a class="link" href="/oss">full list of pull requests</a> is here.
     </p>
 
     <p>
