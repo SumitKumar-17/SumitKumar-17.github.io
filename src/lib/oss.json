@@ -292,5 +292,161 @@
       "url": "https://github.com/stripe/sync-engine/pull/279",
       "date": "2026-02-23"
     }
+  ],
+  "progress": [
+    {
+      "org": "Ubicloud",
+      "repo": "ubicloud/ubicloud",
+      "number": 6436,
+      "title": "WIP: Size GitHub runner VM pools from live demand",
+      "url": "https://github.com/ubicloud/ubicloud/pull/6436",
+      "date": "2026-09-14"
+    }
+  ],
+  "closed": [
+    {
+      "org": "Stripe",
+      "repo": "stripe/stripe-cli",
+      "number": 1582,
+      "title": "Add invoice.upcoming trigger support via test clock fixture",
+      "url": "https://github.com/stripe/stripe-cli/pull/1582",
+      "date": "2026-12-24",
+      "note": "I closed it after it went unreviewed."
+    },
+    {
+      "org": "LiveKit",
+      "repo": "livekit/livekit",
+      "number": 5153,
+      "title": "agent: reject a simulated job without a room",
+      "url": "https://github.com/livekit/livekit/pull/5153",
+      "date": "2026-12-11",
+      "note": "Already fixed on master by #5335, so I withdrew it."
+    },
+    {
+      "org": "Ubicloud",
+      "repo": "ubicloud/ubicloud",
+      "number": 6189,
+      "title": "Add hard/soft, resource-type-scoped usage limits",
+      "url": "https://github.com/ubicloud/ubicloud/pull/6189",
+      "date": "2026-11-09",
+      "note": "Maintainers solved it differently in #6866."
+    },
+    {
+      "org": "Ubicloud",
+      "repo": "ubicloud/ubicloud",
+      "number": 6476,
+      "title": "Track a delivery cursor for GitHub webhook redelivers",
+      "url": "https://github.com/ubicloud/ubicloud/pull/6476",
+      "date": "2026-11-05",
+      "note": "The maintainer judged an ID cursor not worth it over timestamps."
+    },
+    {
+      "org": "NixOS",
+      "repo": "NixOS/nixpkgs",
+      "number": 446670,
+      "title": "patchutils: 0.4.2 -> 0.4.4 (#446436)",
+      "url": "https://github.com/NixOS/nixpkgs/pull/446670",
+      "date": "2026-08-11",
+      "note": "A reviewer could not download the new source archive."
+    },
+    {
+      "org": "NixOS",
+      "repo": "NixOS/nixpkgs",
+      "number": 405782,
+      "title": "wasmer: 5.0.4 → 6.0.0",
+      "url": "https://github.com/NixOS/nixpkgs/pull/405782",
+      "date": "2026-05-19",
+      "note": "Superseded by #516705, a newer version update."
+    },
+    {
+      "org": "Stripe",
+      "repo": "stripe/stripe-cli",
+      "number": 1583,
+      "title": "Fix --api-key flag silently ignored when STRIPE_API_KEY env var is set",
+      "url": "https://github.com/stripe/stripe-cli/pull/1583",
+      "date": "2026-05-12",
+      "note": "The maintainer held back: it could be a breaking change for users."
+    },
+    {
+      "org": "NixOS",
+      "repo": "NixOS/nixpkgs",
+      "number": 405516,
+      "title": "dockerTools.buildImage: accept meta attribute",
+      "url": "https://github.com/NixOS/nixpkgs/pull/405516",
+      "date": "2026-03-28",
+      "note": "Addressed by #414030."
+    },
+    {
+      "org": "NixOS",
+      "repo": "NixOS/nixpkgs",
+      "number": 405773,
+      "title": "synology-drive-client 3.5.1-16101 -> 3.5.2-16111",
+      "url": "https://github.com/NixOS/nixpkgs/pull/405773",
+      "date": "2026-01-14",
+      "note": "Superseded by #474063."
+    },
+    {
+      "org": "NixOS",
+      "repo": "NixOS/nixpkgs",
+      "number": 405608,
+      "title": "dragonflydb: 0.1.0 → 1.30.0",
+      "url": "https://github.com/NixOS/nixpkgs/pull/405608",
+      "date": "2025-11-09",
+      "note": "Patches stopped applying; the update landed in #452792."
+    },
+    {
+      "org": "NixOS",
+      "repo": "NixOS/nixpkgs",
+      "number": 446682,
+      "title": "lvm2: 2.03.34 -> 2.03.35(NixOS#444858)",
+      "url": "https://github.com/NixOS/nixpkgs/pull/446682",
+      "date": "2025-11-03",
+      "note": "Obsolete: the update landed in #444934."
+    },
+    {
+      "org": "Supabase",
+      "repo": "supabase/storage-js",
+      "number": 256,
+      "title": "fix(storage): correct exists() error handling for non-existent files …",
+      "url": "https://github.com/supabase/storage-js/pull/256",
+      "date": "2025-10-08",
+      "note": "Moved to supabase-js and merged in #1838, with co-author credit."
+    },
+    {
+      "org": "NixOS",
+      "repo": "NixOS/nixpkgs",
+      "number": 446660,
+      "title": "git-credential-oauth: 0.15.1 -> 0.16.0(NixOS#446607)",
+      "url": "https://github.com/NixOS/nixpkgs/pull/446660",
+      "date": "2025-09-28",
+      "note": "Duplicate of #446441, which merged."
+    },
+    {
+      "org": "NixOS",
+      "repo": "NixOS/nixpkgs",
+      "number": 405549,
+      "title": "librepcb: 1.2.0 -> 1.3.0",
+      "url": "https://github.com/NixOS/nixpkgs/pull/405549",
+      "date": "2025-05-21",
+      "note": "The new version needed Rust and did not build yet; updated in #408534."
+    },
+    {
+      "org": "NixOS",
+      "repo": "NixOS/nixpkgs",
+      "number": 405546,
+      "title": "librepcb: 1.2.0 -> 1.3.0",
+      "url": "https://github.com/NixOS/nixpkgs/pull/405546",
+      "date": "2025-05-09",
+      "note": "Duplicate of #405549, so I closed it."
+    },
+    {
+      "org": "Forge",
+      "repo": "tailcallhq/forgecode",
+      "number": 716,
+      "title": "fix: auto-complete highlight doesn't match (#420)",
+      "url": "https://github.com/tailcallhq/forgecode/pull/716",
+      "date": "2025-05-07",
+      "note": "Closed by a maintainer without comment."
+    }
   ]
 }
