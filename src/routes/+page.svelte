@@ -2,6 +2,7 @@
   import { ArrowUpRight } from "lucide-svelte";
 
   import Seo from "$lib/components/Seo.svelte";
+  import oss from "$lib/oss.json";
 
   const featuredProjects = [
     {
@@ -29,6 +30,21 @@
       href: "/projects/mini-risc-processor",
       desc: "pipelined RISC processor in Verilog, run on an FPGA",
     },
+  ];
+
+  // Orgs with merged work, most recent first.
+  const openSource = [
+    { name: "LiveKit", desc: "fixes in the WHIP ingest and RTC server paths" },
+    {
+      name: "Ubicloud",
+      desc: "GitHub Actions runner quotas, host filtering and end-to-end tests",
+    },
+    {
+      name: "Supabase",
+      desc: "typed JWT claims, a storage exists() fix and ETL docs",
+    },
+    { name: "PeerDB", desc: "ClickHouse replication path fix" },
+    { name: "NixOS", desc: "a clearer rke2 module validation error in nixpkgs" },
   ];
 </script>
 
@@ -91,6 +107,29 @@
     {/each}
   </div>
 
+  <div class="leading-snug space-y-4">
+    <p class="pb-2">Open source:</p>
+
+    {#each openSource as org}
+      <a class="project-pair" href="/oss">
+        <div class="text-black font-medium">
+          {org.name}
+          <ArrowUpRight size={18} class="inline text-neutral-400" />
+        </div>
+        <div>
+          <p>{org.desc}</p>
+        </div>
+      </a>
+    {/each}
+
+    <p>
+      <a class="link" href="/oss"
+        >All pull requests: {oss.merged.length} merged, {oss.open.length} in
+        review</a
+      >
+    </p>
+  </div>
+
   <div class="space-y-5">
     <p>
       I've interned at <a class="link" href="https://www.atlassian.com/"
@@ -108,25 +147,6 @@
       technical societies, not a course or a job, where I help build and scale
       the platform that actually runs the fest: registrations, ticketing,
       payments, and event access for tens of thousands of attendees.
-    </p>
-
-    <p>
-      I also spend time contributing to open source - patches to <a
-        class="link"
-        href="https://github.com/search?q=org%3Asupabase+author%3ASumitKumar-17&type=pullrequests"
-        >Supabase</a
-      >,
-      <a
-        class="link"
-        href="https://github.com/search?q=org%3Astripe+author%3ASumitKumar-17&type=pullrequests"
-        >Stripe</a
-      >, and
-      <a
-        class="link"
-        href="https://github.com/search?q=org%3ANixOS+author%3ASumitKumar-17&type=pullrequests"
-        >NixOS</a
-      >, among other things. The
-      <a class="link" href="/oss">full list of pull requests</a> is here.
     </p>
 
     <p>
