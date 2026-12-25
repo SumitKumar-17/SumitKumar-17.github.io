@@ -1,6 +1,70 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-28",
   "merged": [
+    {
+      "org": "FFmpeg",
+      "repo": "FFmpeg/FFmpeg",
+      "number": 27313,
+      "title": "fftools/ffmpeg_dec: reject a -dec argument without a colon",
+      "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/27313",
+      "date": "2026-12-27"
+    },
+    {
+      "org": "FFmpeg",
+      "repo": "FFmpeg/FFmpeg",
+      "number": 27240,
+      "title": "avcodec/cbs_av1: widen the tile position and height fields",
+      "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/27240",
+      "date": "2026-12-26"
+    },
+    {
+      "org": "FFmpeg",
+      "repo": "FFmpeg/FFmpeg",
+      "number": 27238,
+      "title": "avcodec/vp9: honor skip_frame",
+      "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/27238",
+      "date": "2026-12-26"
+    },
+    {
+      "org": "FFmpeg",
+      "repo": "FFmpeg/FFmpeg",
+      "number": 27205,
+      "title": "avfilter/formats: fix channel layout compaction in merge",
+      "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/27205",
+      "date": "2026-12-26"
+    },
+    {
+      "org": "FFmpeg",
+      "repo": "FFmpeg/FFmpeg",
+      "number": 27202,
+      "title": "avfilter: check the channels option parse result",
+      "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/27202",
+      "date": "2026-12-26"
+    },
+    {
+      "org": "ClickHouse",
+      "repo": "ClickHouse/pg_clickhouse",
+      "number": 640,
+      "title": "Send long settings in full from the http driver",
+      "url": "https://github.com/ClickHouse/pg_clickhouse/pull/640",
+      "date": "2026-12-25"
+    },
+    {
+      "org": "ClickHouse",
+      "repo": "ClickHouse/pg_clickhouse",
+      "number": 635,
+      "title": "Fix date arithmetic with computed intervals",
+      "url": "https://github.com/ClickHouse/pg_clickhouse/pull/635",
+      "date": "2026-12-25"
+    },
+    {
+      "org": "ClickHouse",
+      "repo": "ClickHouse/pg_clickhouse",
+      "number": 634,
+      "title": "Don't send the built-in settings with INSERT",
+      "url": "https://github.com/ClickHouse/pg_clickhouse/pull/634",
+      "date": "2026-12-25"
+    },
     {
       "org": "LiveKit",
       "repo": "livekit/livekit",
@@ -101,6 +165,94 @@
   ],
   "open": [
     {
+      "org": "FFmpeg",
+      "repo": "FFmpeg/FFmpeg",
+      "number": 27322,
+      "title": "fftools/graph/graphprint: skip output streams that failed to be created",
+      "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/27322",
+      "date": "2026-12-27"
+    },
+    {
+      "org": "FFmpeg",
+      "repo": "FFmpeg/FFmpeg",
+      "number": 27319,
+      "title": "avcodec/g2meet: add the missing run length context for wide tiles",
+      "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/27319",
+      "date": "2026-12-27"
+    },
+    {
+      "org": "FFmpeg",
+      "repo": "FFmpeg/FFmpeg",
+      "number": 27317,
+      "title": "avcodec/adpcm: do not write past the output for mono HVQM4",
+      "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/27317",
+      "date": "2026-12-27"
+    },
+    {
+      "org": "FFmpeg",
+      "repo": "FFmpeg/FFmpeg",
+      "number": 27315,
+      "title": "avcodec/bsf/filter_units: reject a type range that overflows the count",
+      "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/27315",
+      "date": "2026-12-27"
+    },
+    {
+      "org": "FFmpeg",
+      "repo": "FFmpeg/FFmpeg",
+      "number": 27314,
+      "title": "fftools/ffmpeg_opt: reject a preset line without a value",
+      "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/27314",
+      "date": "2026-12-27"
+    },
+    {
+      "org": "FFmpeg",
+      "repo": "FFmpeg/FFmpeg",
+      "number": 27312,
+      "title": "avcodec/bsf/noise: avoid a division by zero for a small negative drop",
+      "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/27312",
+      "date": "2026-12-27"
+    },
+    {
+      "org": "Git",
+      "repo": "gitgitgadget/git",
+      "number": 2399,
+      "title": "cat-file: avoid rereading trees for every path",
+      "url": "https://github.com/gitgitgadget/git/pull/2399",
+      "date": "2026-12-26"
+    },
+    {
+      "org": "ClickHouse",
+      "repo": "ClickHouse/pg_clickhouse",
+      "number": 642,
+      "title": "Fix CASE on a boolean value",
+      "url": "https://github.com/ClickHouse/pg_clickhouse/pull/642",
+      "date": "2026-12-26"
+    },
+    {
+      "org": "ClickHouse",
+      "repo": "ClickHouse/pg_clickhouse",
+      "number": 641,
+      "title": "Send the FILTER condition of string_agg",
+      "url": "https://github.com/ClickHouse/pg_clickhouse/pull/641",
+      "date": "2026-12-26"
+    },
+    {
+      "org": "Git",
+      "repo": "gitgitgadget/git",
+      "number": 2397,
+      "title": "rm: avoid rereading trees for every path",
+      "url": "https://github.com/gitgitgadget/git/pull/2397",
+      "date": "2026-12-25"
+    },
+    {
+      "org": "ClickHouse",
+      "repo": "ClickHouse/pg_clickhouse",
+      "number": 639,
+      "title": "Fix two session_settings parsing bugs",
+      "url": "https://github.com/ClickHouse/pg_clickhouse/pull/639",
+      "date": "2026-12-25"
+    },
+    {
       "org": "ClickHouse",
       "repo": "ClickHouse/pg_clickhouse",
       "number": 638,
@@ -127,14 +279,6 @@
     {
       "org": "FFmpeg",
       "repo": "FFmpeg/FFmpeg",
-      "number": 27205,
-      "title": "avfilter/formats: fix channel layout compaction in merge",
-      "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/27205",
-      "date": "2026-12-24"
-    },
-    {
-      "org": "FFmpeg",
-      "repo": "FFmpeg/FFmpeg",
       "number": 27204,
       "title": "avcodec/diracdsp: step by two in DIRAC_WEIGHT()",
       "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/27204",
@@ -146,14 +290,6 @@
       "number": 27203,
       "title": "fftools/ffmpeg_mux_init: fix swapped arguments to sch_mux_stream_buffering()",
       "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/27203",
-      "date": "2026-12-24"
-    },
-    {
-      "org": "FFmpeg",
-      "repo": "FFmpeg/FFmpeg",
-      "number": 27202,
-      "title": "avfilter: check the channels option parse result",
-      "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/27202",
       "date": "2026-12-24"
     },
     {
@@ -200,7 +336,7 @@
       "org": "Git",
       "repo": "gitgitgadget/git",
       "number": 2396,
-      "title": "Use Q_() for four messages that show a count",
+      "title": "Use Q_() for three messages that show a count",
       "url": "https://github.com/gitgitgadget/git/pull/2396",
       "date": "2026-12-24"
     },
@@ -242,22 +378,6 @@
       "number": 1370,
       "title": "test(minimum): cover exclusiveMinimum alongside a smaller minimum",
       "url": "https://github.com/json-schema-org/JSON-Schema-Test-Suite/pull/1370",
-      "date": "2026-12-24"
-    },
-    {
-      "org": "ClickHouse",
-      "repo": "ClickHouse/pg_clickhouse",
-      "number": 635,
-      "title": "Fix date arithmetic with computed intervals",
-      "url": "https://github.com/ClickHouse/pg_clickhouse/pull/635",
-      "date": "2026-12-24"
-    },
-    {
-      "org": "ClickHouse",
-      "repo": "ClickHouse/pg_clickhouse",
-      "number": 634,
-      "title": "Don't send the built-in settings with INSERT",
-      "url": "https://github.com/ClickHouse/pg_clickhouse/pull/634",
       "date": "2026-12-24"
     },
     {
@@ -344,6 +464,24 @@
     }
   ],
   "closed": [
+    {
+      "org": "FFmpeg",
+      "repo": "FFmpeg/FFmpeg",
+      "number": 27338,
+      "title": "avformat/dashdec: end a Representation that a seek skips past",
+      "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/27338",
+      "date": "2026-12-27",
+      "note": "A maintainer already had a pull request for this, so I closed mine to avoid a duplicate."
+    },
+    {
+      "org": "FFmpeg",
+      "repo": "FFmpeg/FFmpeg",
+      "number": 27316,
+      "title": "avcodec/dnxhd_parser: ignore a frame size that overflows",
+      "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/27316",
+      "date": "2026-12-27",
+      "note": "Duplicate of #27301 for the same overflow, so I closed mine."
+    },
     {
       "org": "Stripe",
       "repo": "stripe/stripe-cli",

@@ -94,8 +94,8 @@
   <div class="space-y-2">
     <p class="text-black font-semibold">Open source</p>
     <p>
-      Merged pull requests in LiveKit, Ubicloud, Supabase, PeerDB and NixOS.
-      <a class="link" href="/oss">See them all</a>.
+      I send patches to some open source repos in my free time  such as FFmpeg, ClickHouse, LiveKit, Ubicloud, Supabase.
+      <a class="link" href="/oss">Check them out</a>.
     </p>
   </div>
 

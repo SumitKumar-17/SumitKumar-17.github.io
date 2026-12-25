@@ -32,6 +32,10 @@ const CO_AUTHORED = [
 // Why a PR was closed, taken from its discussion. New closed PRs show no
 // reason until one is added here.
 const CLOSED_REASONS = {
+  "FFmpeg/FFmpeg#27316":
+    "Duplicate of #27301 for the same overflow, so I closed mine.",
+  "FFmpeg/FFmpeg#27338":
+    "A maintainer already had a pull request for this, so I closed mine to avoid a duplicate.",
   "livekit/livekit#5153": "Already fixed on master by #5335, so I withdrew it.",
   "NixOS/nixpkgs#405516": "Addressed by #414030.",
   "NixOS/nixpkgs#405546": "Duplicate of #405549, so I closed it.",
@@ -134,6 +138,10 @@ async function addFFmpeg() {
       : pr.state === "closed"
         ? [closed, pr.closed_at]
         : [unfinished(pr) ? progress : open, pr.created_at];
+    const note =
+      list === closed
+        ? CLOSED_REASONS[`FFmpeg/FFmpeg#${pr.number}`]
+        : undefined;
     list.push({
       org: "FFmpeg",
       repo: "FFmpeg/FFmpeg",
@@ -141,6 +149,7 @@ async function addFFmpeg() {
       title: pr.title,
       url: pr.html_url,
       date: date.slice(0, 10),
+      ...(note ? { note } : {}),
     });
   }
 }
