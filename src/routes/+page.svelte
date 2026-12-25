@@ -91,6 +91,14 @@
     {/each}
   </div>
 
+  <div class="space-y-2">
+    <p class="text-black font-semibold">Open source</p>
+    <p>
+      Merged pull requests in LiveKit, Ubicloud, Supabase, PeerDB and NixOS.
+      <a class="link" href="/oss">See them all</a>.
+    </p>
+  </div>
+
   <div class="space-y-5">
     <p>
       I've interned at <a class="link" href="https://www.atlassian.com/"
@@ -108,25 +116,6 @@
       technical societies, not a course or a job, where I help build and scale
       the platform that actually runs the fest: registrations, ticketing,
       payments, and event access for tens of thousands of attendees.
-    </p>
-
-    <p>
-      I also spend time contributing to open source - patches to <a
-        class="link"
-        href="https://github.com/search?q=org%3Asupabase+author%3ASumitKumar-17&type=pullrequests"
-        >Supabase</a
-      >,
-      <a
-        class="link"
-        href="https://github.com/search?q=org%3Astripe+author%3ASumitKumar-17&type=pullrequests"
-        >Stripe</a
-      >, and
-      <a
-        class="link"
-        href="https://github.com/search?q=org%3ANixOS+author%3ASumitKumar-17&type=pullrequests"
-        >NixOS</a
-      >, among other things. The
-      <a class="link" href="/oss">full list of pull requests</a> is here.
     </p>
 
     <p>
