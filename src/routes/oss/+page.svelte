@@ -20,30 +20,30 @@
   const statuses = [
     {
       key: "merged" as const,
+      verb: "Merged",
       label: "Merged",
       pulls: oss.merged,
-      solid: "bg-[#8250df]",
       text: "text-[#8250df]",
     },
     {
       key: "open" as const,
+      verb: "Opened",
       label: "In review",
       pulls: oss.open,
-      solid: "bg-[#1f883d]",
       text: "text-[#1f883d]",
     },
     {
       key: "progress" as const,
+      verb: "Opened",
       label: "In progress",
       pulls: oss.progress,
-      solid: "bg-[#9a6700]",
       text: "text-[#9a6700]",
     },
     {
       key: "closed" as const,
+      verb: "Closed",
       label: "Closed",
       pulls: oss.closed,
-      solid: "bg-[#cf222e]",
       text: "text-[#cf222e]",
     },
   ].filter((status) => status.pulls.length > 0);
@@ -95,10 +95,14 @@
     in. A closed one usually has a good reason, noted under it.
   </p>
 
-  <div class="flex flex-wrap gap-2 mt-6" role="group" aria-label="Filter">
+  <div
+    class="flex gap-x-6 mt-8 border-b border-neutral-200 overflow-x-auto"
+    role="group"
+    aria-label="Filter"
+  >
     <button
       type="button"
-      class="tab bg-[#1f2328]"
+      class="tab"
       class:selected={filter === "all"}
       aria-pressed={filter === "all"}
       on:click={() => (filter = "all")}
@@ -108,12 +112,12 @@
     {#each statuses as status}
       <button
         type="button"
-        class="tab {status.solid}"
+        class="tab"
         class:selected={filter === status.key}
         aria-pressed={filter === status.key}
         on:click={() => (filter = status.key)}
       >
-        <PrIcon status={status.key} size={16} />
+        <span class={status.text}><PrIcon status={status.key} /></span>
         {status.label}
         <span class="num">{status.pulls.length}</span>
       </button>
@@ -124,10 +128,12 @@
     {#key filter}
       {#each cards as card, i (card.org)}
         <details
-          class="rounded-lg border border-neutral-200"
+          class="rounded-lg border border-neutral-200 overflow-hidden"
           open={filter !== "all" || i === 0}
         >
-          <summary class="flex items-center gap-3 px-3 py-3 cursor-pointer">
+          <summary
+            class="flex items-center gap-3 px-4 py-3 cursor-pointer bg-neutral-50"
+          >
             <img
               src={card.avatar}
               alt=""
@@ -139,10 +145,12 @@
             <span class="ml-auto flex flex-wrap justify-end gap-x-3 gap-y-1">
               {#each card.counts as { status, n }}
                 <span
-                  class="inline-flex items-center gap-1 text-sm font-medium {status.text}"
+                  class="inline-flex items-center gap-1 text-sm text-neutral-600"
                   title="{n} {status.label}"
                 >
-                  <PrIcon status={status.key} size={16} />
+                  <span class={status.text}
+                    ><PrIcon status={status.key} size={14} /></span
+                  >
                   {n}
                 </span>
               {/each}
@@ -156,30 +164,26 @@
             {#each card.rows as pull (pull.url)}
               <li>
                 <a
-                  class="flex items-start gap-3 px-3 py-2.5 hover:bg-neutral-50"
+                  class="flex items-start gap-3 px-4 py-3 hover:bg-neutral-50"
                   href={pull.url}
                   target="_blank"
                   rel="noreferrer"
                 >
                   <span
-                    class="shrink-0 mt-0.5 {pull.status.text}"
+                    class="mt-0.5 {pull.status.text}"
                     title={pull.status.label}
                   >
-                    <PrIcon status={pull.status.key} size={18} />
+                    <PrIcon status={pull.status.key} />
                   </span>
                   <span class="min-w-0">
-                    <span class="block text-black leading-snug break-words"
+                    <span
+                      class="block text-black font-medium leading-snug break-words"
                       >{pull.title}</span
                     >
-                    <span class="block text-xs text-neutral-500 mt-0.5">
-                      {pull.repo}#{pull.number} ·
-                      <span class="font-medium {pull.status.text}"
-                        >{pull.status.label}</span
-                      >
-                      · {formatTime(
-                        "%b %-d, %Y",
-                        pull.date
-                      )}
+                    <span class="block text-xs text-neutral-500 mt-1">
+                      {pull.repo.split("/")[1]} #{pull.number} · {pull.status
+                        .verb}
+                      {formatTime("%b %-d, %Y", pull.date)}
                     </span>
                     {#if pull.note}
                       <span class="block text-sm text-neutral-600 mt-0.5"
@@ -211,16 +215,17 @@
   @reference "../../app.css";
 
   .tab {
-    @apply inline-flex items-center gap-1.5 text-sm font-medium text-white;
-    @apply rounded-full px-3 py-1.5 cursor-pointer hover:brightness-110;
+    @apply inline-flex shrink-0 items-center gap-1.5 pb-2.5 text-sm cursor-pointer;
+    @apply whitespace-nowrap;
+    @apply text-neutral-500 border-b-2 border-transparent hover:text-black;
   }
 
   .tab.selected {
-    @apply ring-2 ring-offset-2 ring-neutral-800;
+    @apply text-black font-semibold border-neutral-900;
   }
 
   .num {
-    @apply rounded-full bg-white/25 px-1.5 text-xs leading-5;
+    @apply rounded-full bg-neutral-100 px-1.5 text-xs font-normal leading-5 text-neutral-600;
   }
 
   summary {
