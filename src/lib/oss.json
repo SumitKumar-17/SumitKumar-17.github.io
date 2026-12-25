@@ -103,6 +103,22 @@
     {
       "org": "ClickHouse",
       "repo": "ClickHouse/pg_clickhouse",
+      "number": 640,
+      "title": "Send long settings in full from the http driver",
+      "url": "https://github.com/ClickHouse/pg_clickhouse/pull/640",
+      "date": "2026-12-25"
+    },
+    {
+      "org": "ClickHouse",
+      "repo": "ClickHouse/pg_clickhouse",
+      "number": 639,
+      "title": "Fix two session_settings parsing bugs",
+      "url": "https://github.com/ClickHouse/pg_clickhouse/pull/639",
+      "date": "2026-12-25"
+    },
+    {
+      "org": "ClickHouse",
+      "repo": "ClickHouse/pg_clickhouse",
       "number": 638,
       "title": "Don't require a user mapping for EXPLAIN",
       "url": "https://github.com/ClickHouse/pg_clickhouse/pull/638",
