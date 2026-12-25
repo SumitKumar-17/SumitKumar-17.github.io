@@ -70,7 +70,10 @@
         avatar: `https://github.com/${rows[0].repo.split("/")[0]}.png?size=64`,
         counts: statuses
           .map((status) => ({ status, n: count(rows, status.key) }))
-          .filter(({ n }) => n > 0),
+          .filter(
+            ({ status, n }) =>
+              n > 0 && (filter === "all" || status.key === filter)
+          ),
         rows: rows.filter(
           (row) => filter === "all" || row.status.key === filter
         ),
@@ -126,10 +129,9 @@
 
   <div class="mt-6 space-y-3">
     {#key filter}
-      {#each cards as card, i (card.org)}
+      {#each cards as card (card.org)}
         <details
           class="rounded-lg border border-neutral-200 overflow-hidden"
-          open={filter !== "all" || i === 0}
         >
           <summary
             class="flex items-center gap-3 px-4 py-3 cursor-pointer bg-neutral-50"
