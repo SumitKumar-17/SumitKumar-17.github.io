@@ -39,6 +39,10 @@ export const posts = () => collect(rawPosts, /writing\/(.*)\.md$/, "/writing");
 export const projects = () =>
   collect(rawProjects, /projects\/(.*)\/index\.md$/, "/projects");
 
+// Listed only once the /oss page exists, so there is never a dead link.
+const hasOssPage =
+  Object.keys(import.meta.glob("../routes/oss/+page.svelte")).length > 0;
+
 // Hand-maintained facts. Keep in sync with the resume page
 // (src/routes/resume/+page.svelte); posts and projects below are generated.
 const SUMMARY = `${SITE_NAME} is a final-year dual-degree (B.Tech + M.Tech) Computer Science and Engineering student at IIT Kharagpur who builds systems software: databases, filesystems, sandboxes, compilers, and backend infrastructure.`;
@@ -63,7 +67,7 @@ const ABOUT = `## About
 
 ## Open source
 
-Merged pull requests in NixOS/nixpkgs, supabase/supabase-js, supabase/etl, PeerDB-io/peerdb, ubicloud/ubicloud, livekit/livekit, and runs-on.
+Merged pull requests in NixOS/nixpkgs, supabase/supabase-js, supabase/etl, PeerDB-io/peerdb, ubicloud/ubicloud, and livekit/livekit.
 
 ## Contact
 
@@ -119,7 +123,9 @@ ${projects().map(section).join("\n\n---\n\n")}
 }
 
 export function buildSitemap(): string {
-  const pages = ["", "/projects", "/resume", "/writing", "/gallery"].map(
+  const paths = ["", "/projects", "/resume", "/writing", "/gallery"];
+  if (hasOssPage) paths.push("/oss");
+  const pages = paths.map(
     (path) => `  <url><loc>${SITE_URL}${path}</loc></url>`,
   );
   const entries = [...posts(), ...projects()].map(
