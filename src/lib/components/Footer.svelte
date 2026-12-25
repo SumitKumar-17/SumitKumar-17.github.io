@@ -26,6 +26,11 @@
     >
   </div>
   <div class="row">
+    <span>Open source</span>
+    <hr />
+    <a class="link" href="/oss">Pull requests</a>
+  </div>
+  <div class="row">
     <span>Notes</span>
     <hr />
     <a class="link" href="/notes">Wanna write some notes?</a>

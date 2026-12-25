@@ -1,0 +1,452 @@
+{
+  "updated": "2026-12-25",
+  "merged": [
+    {
+      "org": "LiveKit",
+      "repo": "livekit/livekit",
+      "number": 5154,
+      "title": "rtc: don't let the forwarded RPC timeout underflow",
+      "url": "https://github.com/livekit/livekit/pull/5154",
+      "date": "2026-11-10"
+    },
+    {
+      "org": "LiveKit",
+      "repo": "livekit/livekit",
+      "number": 5155,
+      "title": "whip: stop waiting for subscribed tracks when the request ends",
+      "url": "https://github.com/livekit/livekit/pull/5155",
+      "date": "2026-11-07"
+    },
+    {
+      "org": "Ubicloud",
+      "repo": "ubicloud/ubicloud",
+      "number": 6270,
+      "title": "Show the new AWS GitHub runner quotas in the admin panel",
+      "url": "https://github.com/ubicloud/ubicloud/pull/6270",
+      "date": "2026-08-31"
+    },
+    {
+      "org": "Ubicloud",
+      "repo": "ubicloud/ubicloud",
+      "number": 6112,
+      "title": "Split GitHub runner AWS spillover quota from metal, cap it per customer",
+      "url": "https://github.com/ubicloud/ubicloud/pull/6112",
+      "date": "2026-08-25"
+    },
+    {
+      "org": "Ubicloud",
+      "repo": "ubicloud/ubicloud",
+      "number": 6068,
+      "title": "Add Ubuntu 26.04 to GitHub Actions runner E2E tests",
+      "url": "https://github.com/ubicloud/ubicloud/pull/6068",
+      "date": "2026-08-14"
+    },
+    {
+      "org": "Ubicloud",
+      "repo": "ubicloud/runner-images",
+      "number": 55,
+      "title": "[ubicloud] Share built AMI with development AWS account",
+      "url": "https://github.com/ubicloud/runner-images/pull/55",
+      "date": "2026-08-10"
+    },
+    {
+      "org": "Ubicloud",
+      "repo": "ubicloud/ubicloud",
+      "number": 6052,
+      "title": "Add host exclusion filter to runner allocator prefs",
+      "url": "https://github.com/ubicloud/ubicloud/pull/6052",
+      "date": "2026-08-05"
+    },
+    {
+      "org": "Supabase",
+      "repo": "supabase/supabase-js",
+      "number": 1838,
+      "title": "fix(storage)!: do not throw error when file does not exist in exists method",
+      "url": "https://github.com/supabase/supabase-js/pull/1838",
+      "date": "2026-04-28",
+      "note": "co-author, carries over storage-js#256"
+    },
+    {
+      "org": "PeerDB",
+      "repo": "PeerDB-io/peerdb",
+      "number": 3811,
+      "title": "Fix incorrect Zookeeper path formatting for ReplicatedMergeTree",
+      "url": "https://github.com/PeerDB-io/peerdb/pull/3811",
+      "date": "2026-02-17"
+    },
+    {
+      "org": "Supabase",
+      "repo": "supabase/etl",
+      "number": 485,
+      "title": "docs: clarify custom destination/store tutorial (#474)",
+      "url": "https://github.com/supabase/etl/pull/485",
+      "date": "2025-12-22"
+    },
+    {
+      "org": "Supabase",
+      "repo": "supabase/supabase-js",
+      "number": 1802,
+      "title": "feat(auth): add TypeScript types for documented JWT claims fields",
+      "url": "https://github.com/supabase/supabase-js/pull/1802",
+      "date": "2025-11-06"
+    },
+    {
+      "org": "NixOS",
+      "repo": "NixOS/nixpkgs",
+      "number": 405511,
+      "title": "rke2: fix validation message for agent token requirement",
+      "url": "https://github.com/NixOS/nixpkgs/pull/405511",
+      "date": "2025-05-19"
+    }
+  ],
+  "open": [
+    {
+      "org": "ClickHouse",
+      "repo": "ClickHouse/pg_clickhouse",
+      "number": 638,
+      "title": "Don't require a user mapping for EXPLAIN",
+      "url": "https://github.com/ClickHouse/pg_clickhouse/pull/638",
+      "date": "2026-12-25"
+    },
+    {
+      "org": "ClickHouse",
+      "repo": "ClickHouse/pg_clickhouse",
+      "number": 637,
+      "title": "Allow UPDATE and DELETE with an always-false condition",
+      "url": "https://github.com/ClickHouse/pg_clickhouse/pull/637",
+      "date": "2026-12-25"
+    },
+    {
+      "org": "Apache",
+      "repo": "apache/datafusion",
+      "number": 28693,
+      "title": "fix: use the real result type for mixed-sign integer arithmetic",
+      "url": "https://github.com/apache/datafusion/pull/28693",
+      "date": "2026-12-24"
+    },
+    {
+      "org": "Pipecat",
+      "repo": "pipecat-ai/pipecat",
+      "number": 7663,
+      "title": "fix(gemini-live): declare synchronous tools BLOCKING on models without a version in their id",
+      "url": "https://github.com/pipecat-ai/pipecat/pull/7663",
+      "date": "2026-12-24"
+    },
+    {
+      "org": "Pipecat",
+      "repo": "pipecat-ai/pipecat",
+      "number": 7662,
+      "title": "fix(transports): keep the mixer background when an interruption arrives while the bot is silent",
+      "url": "https://github.com/pipecat-ai/pipecat/pull/7662",
+      "date": "2026-12-24"
+    },
+    {
+      "org": "Apache",
+      "repo": "apache/iceberg-rust",
+      "number": 4053,
+      "title": "fix(expr): reject STARTS WITH on non-string fields when binding",
+      "url": "https://github.com/apache/iceberg-rust/pull/4053",
+      "date": "2026-12-24"
+    },
+    {
+      "org": "Apache",
+      "repo": "apache/datafusion-sqlparser-rs",
+      "number": 3164,
+      "title": "PostgreSQL: Support column-level STORAGE",
+      "url": "https://github.com/apache/datafusion-sqlparser-rs/pull/3164",
+      "date": "2026-12-24"
+    },
+    {
+      "org": "Git",
+      "repo": "gitgitgadget/git",
+      "number": 2396,
+      "title": "Use Q_() for four messages that show a count",
+      "url": "https://github.com/gitgitgadget/git/pull/2396",
+      "date": "2026-12-24"
+    },
+    {
+      "org": "LiveKit",
+      "repo": "livekit/rust-sdks",
+      "number": 1880,
+      "title": "livekit: don't log routine reconnects and close events at error level",
+      "url": "https://github.com/livekit/rust-sdks/pull/1880",
+      "date": "2026-12-24"
+    },
+    {
+      "org": "LiveKit",
+      "repo": "livekit/egress",
+      "number": 1631,
+      "title": "Keep segment duration at 1s or more with short keyframe intervals",
+      "url": "https://github.com/livekit/egress/pull/1631",
+      "date": "2026-12-24"
+    },
+    {
+      "org": "ClickHouse",
+      "repo": "ClickHouse/clickhouse-js",
+      "number": 1425,
+      "title": "fix(examples): store the correct id and date in custom_json_handling",
+      "url": "https://github.com/ClickHouse/clickhouse-js/pull/1425",
+      "date": "2026-12-24"
+    },
+    {
+      "org": "JSON Schema",
+      "repo": "json-schema-org/JSON-Schema-Test-Suite",
+      "number": 1371,
+      "title": "test(maxItems): cover maxItems = 0",
+      "url": "https://github.com/json-schema-org/JSON-Schema-Test-Suite/pull/1371",
+      "date": "2026-12-24"
+    },
+    {
+      "org": "JSON Schema",
+      "repo": "json-schema-org/JSON-Schema-Test-Suite",
+      "number": 1370,
+      "title": "test(minimum): cover exclusiveMinimum alongside a smaller minimum",
+      "url": "https://github.com/json-schema-org/JSON-Schema-Test-Suite/pull/1370",
+      "date": "2026-12-24"
+    },
+    {
+      "org": "ClickHouse",
+      "repo": "ClickHouse/pg_clickhouse",
+      "number": 635,
+      "title": "Fix date arithmetic with computed intervals",
+      "url": "https://github.com/ClickHouse/pg_clickhouse/pull/635",
+      "date": "2026-12-24"
+    },
+    {
+      "org": "ClickHouse",
+      "repo": "ClickHouse/pg_clickhouse",
+      "number": 634,
+      "title": "Don't send the built-in settings with INSERT",
+      "url": "https://github.com/ClickHouse/pg_clickhouse/pull/634",
+      "date": "2026-12-24"
+    },
+    {
+      "org": "LiveKit",
+      "repo": "livekit/ingress",
+      "number": 597,
+      "title": "Keep RTMP publishers connected on preroll reset and relay close",
+      "url": "https://github.com/livekit/ingress/pull/597",
+      "date": "2026-12-24"
+    },
+    {
+      "org": "PeerDB",
+      "repo": "PeerDB-io/peerdb",
+      "number": 5221,
+      "title": "fix(api): don't let CreatePeer replace a peer with one of another type",
+      "url": "https://github.com/PeerDB-io/peerdb/pull/5221",
+      "date": "2026-12-11"
+    },
+    {
+      "org": "LiveKit",
+      "repo": "livekit/agents-js",
+      "number": 3203,
+      "title": "fix(voice): don't commit the previous reply's text for an interrupted reply",
+      "url": "https://github.com/livekit/agents-js/pull/3203",
+      "date": "2026-12-11"
+    },
+    {
+      "org": "PeerDB",
+      "repo": "PeerDB-io/peerdb",
+      "number": 5036,
+      "title": "fix(api): signal STATUS_TERMINATED as STATUS_TERMINATING for running mirrors",
+      "url": "https://github.com/PeerDB-io/peerdb/pull/5036",
+      "date": "2026-11-07"
+    },
+    {
+      "org": "LiveKit",
+      "repo": "livekit/agents",
+      "number": 8419,
+      "title": "fix(voice): drop an outdated reply even when interruptions are disabled",
+      "url": "https://github.com/livekit/agents/pull/8419",
+      "date": "2026-11-06"
+    },
+    {
+      "org": "LiveKit",
+      "repo": "livekit/livekit",
+      "number": 5149,
+      "title": "agent: skip the unnamed dispatch when no unnamed worker is registered",
+      "url": "https://github.com/livekit/livekit/pull/5149",
+      "date": "2026-11-06"
+    },
+    {
+      "org": "Ubicloud",
+      "repo": "ubicloud/ubicloud",
+      "number": 6512,
+      "title": "Add ubi CLI support for listing active GitHub runners",
+      "url": "https://github.com/ubicloud/ubicloud/pull/6512",
+      "date": "2026-09-23"
+    },
+    {
+      "org": "Ubicloud",
+      "repo": "ubicloud/runner-images",
+      "number": 57,
+      "title": "Automate boot image SHA256 publish",
+      "url": "https://github.com/ubicloud/runner-images/pull/57",
+      "date": "2026-09-23"
+    },
+    {
+      "org": "Stripe",
+      "repo": "stripe/sync-engine",
+      "number": 279,
+      "title": "fix(subscription): resolve same-timestamp webhook ties by refetching latest state",
+      "url": "https://github.com/stripe/sync-engine/pull/279",
+      "date": "2026-02-23"
+    }
+  ],
+  "progress": [
+    {
+      "org": "Ubicloud",
+      "repo": "ubicloud/ubicloud",
+      "number": 6436,
+      "title": "WIP: Size GitHub runner VM pools from live demand",
+      "url": "https://github.com/ubicloud/ubicloud/pull/6436",
+      "date": "2026-09-14"
+    }
+  ],
+  "closed": [
+    {
+      "org": "Stripe",
+      "repo": "stripe/stripe-cli",
+      "number": 1582,
+      "title": "Add invoice.upcoming trigger support via test clock fixture",
+      "url": "https://github.com/stripe/stripe-cli/pull/1582",
+      "date": "2026-12-24",
+      "note": "I closed it after it went unreviewed."
+    },
+    {
+      "org": "LiveKit",
+      "repo": "livekit/livekit",
+      "number": 5153,
+      "title": "agent: reject a simulated job without a room",
+      "url": "https://github.com/livekit/livekit/pull/5153",
+      "date": "2026-12-11",
+      "note": "Already fixed on master by #5335, so I withdrew it."
+    },
+    {
+      "org": "Ubicloud",
+      "repo": "ubicloud/ubicloud",
+      "number": 6189,
+      "title": "Add hard/soft, resource-type-scoped usage limits",
+      "url": "https://github.com/ubicloud/ubicloud/pull/6189",
+      "date": "2026-11-09",
+      "note": "Maintainers solved it differently in #6866."
+    },
+    {
+      "org": "Ubicloud",
+      "repo": "ubicloud/ubicloud",
+      "number": 6476,
+      "title": "Track a delivery cursor for GitHub webhook redelivers",
+      "url": "https://github.com/ubicloud/ubicloud/pull/6476",
+      "date": "2026-11-05",
+      "note": "The maintainer judged an ID cursor not worth it over timestamps."
+    },
+    {
+      "org": "NixOS",
+      "repo": "NixOS/nixpkgs",
+      "number": 446670,
+      "title": "patchutils: 0.4.2 -> 0.4.4 (#446436)",
+      "url": "https://github.com/NixOS/nixpkgs/pull/446670",
+      "date": "2026-08-11",
+      "note": "A reviewer could not download the new source archive."
+    },
+    {
+      "org": "NixOS",
+      "repo": "NixOS/nixpkgs",
+      "number": 405782,
+      "title": "wasmer: 5.0.4 → 6.0.0",
+      "url": "https://github.com/NixOS/nixpkgs/pull/405782",
+      "date": "2026-05-19",
+      "note": "Superseded by #516705, a newer version update."
+    },
+    {
+      "org": "Stripe",
+      "repo": "stripe/stripe-cli",
+      "number": 1583,
+      "title": "Fix --api-key flag silently ignored when STRIPE_API_KEY env var is set",
+      "url": "https://github.com/stripe/stripe-cli/pull/1583",
+      "date": "2026-05-12",
+      "note": "The maintainer held back: it could be a breaking change for users."
+    },
+    {
+      "org": "NixOS",
+      "repo": "NixOS/nixpkgs",
+      "number": 405516,
+      "title": "dockerTools.buildImage: accept meta attribute",
+      "url": "https://github.com/NixOS/nixpkgs/pull/405516",
+      "date": "2026-03-28",
+      "note": "Addressed by #414030."
+    },
+    {
+      "org": "NixOS",
+      "repo": "NixOS/nixpkgs",
+      "number": 405773,
+      "title": "synology-drive-client 3.5.1-16101 -> 3.5.2-16111",
+      "url": "https://github.com/NixOS/nixpkgs/pull/405773",
+      "date": "2026-01-14",
+      "note": "Superseded by #474063."
+    },
+    {
+      "org": "NixOS",
+      "repo": "NixOS/nixpkgs",
+      "number": 405608,
+      "title": "dragonflydb: 0.1.0 → 1.30.0",
+      "url": "https://github.com/NixOS/nixpkgs/pull/405608",
+      "date": "2025-11-09",
+      "note": "Patches stopped applying; the update landed in #452792."
+    },
+    {
+      "org": "NixOS",
+      "repo": "NixOS/nixpkgs",
+      "number": 446682,
+      "title": "lvm2: 2.03.34 -> 2.03.35(NixOS#444858)",
+      "url": "https://github.com/NixOS/nixpkgs/pull/446682",
+      "date": "2025-11-03",
+      "note": "Obsolete: the update landed in #444934."
+    },
+    {
+      "org": "Supabase",
+      "repo": "supabase/storage-js",
+      "number": 256,
+      "title": "fix(storage): correct exists() error handling for non-existent files …",
+      "url": "https://github.com/supabase/storage-js/pull/256",
+      "date": "2025-10-08",
+      "note": "Moved to supabase-js and merged in #1838, with co-author credit."
+    },
+    {
+      "org": "NixOS",
+      "repo": "NixOS/nixpkgs",
+      "number": 446660,
+      "title": "git-credential-oauth: 0.15.1 -> 0.16.0(NixOS#446607)",
+      "url": "https://github.com/NixOS/nixpkgs/pull/446660",
+      "date": "2025-09-28",
+      "note": "Duplicate of #446441, which merged."
+    },
+    {
+      "org": "NixOS",
+      "repo": "NixOS/nixpkgs",
+      "number": 405549,
+      "title": "librepcb: 1.2.0 -> 1.3.0",
+      "url": "https://github.com/NixOS/nixpkgs/pull/405549",
+      "date": "2025-05-21",
+      "note": "The new version needed Rust and did not build yet; updated in #408534."
+    },
+    {
+      "org": "NixOS",
+      "repo": "NixOS/nixpkgs",
+      "number": 405546,
+      "title": "librepcb: 1.2.0 -> 1.3.0",
+      "url": "https://github.com/NixOS/nixpkgs/pull/405546",
+      "date": "2025-05-09",
+      "note": "Duplicate of #405549, so I closed it."
+    },
+    {
+      "org": "Forge",
+      "repo": "tailcallhq/forgecode",
+      "number": 716,
+      "title": "fix: auto-complete highlight doesn't match (#420)",
+      "url": "https://github.com/tailcallhq/forgecode/pull/716",
+      "date": "2025-05-07",
+      "note": "Closed by a maintainer without comment."
+    }
+  ]
+}

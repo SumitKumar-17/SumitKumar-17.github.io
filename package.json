@@ -5,6 +5,7 @@
   "private": true,
   "scripts": {
     "prepare": "svelte-kit sync",
+    "oss:update": "node scripts/update-oss.mjs",
     "dev": "vite dev",
     "build": "vite build",
     "preview": "vite preview",

@@ -463,7 +463,8 @@
     </li>
     <li>
       Contributed to open-source orgs <b>NixOS</b>, <b>Stripe</b>,
-      <b>Supabase</b>, <b>Ubicloud</b>, and <b>PeerDB</b>.
+      <b>Supabase</b>, <b>Ubicloud</b>, and <b>PeerDB</b>
+      (<a class="link" href="/oss">pull requests</a>).
     </li>
     <li>
       Served as Unit Leader for NSS Unit-4, coordinating activities and
