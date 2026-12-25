@@ -1,15 +1,10 @@
 <script lang="ts">
-  import {
-    ChevronDown,
-    GitMerge,
-    GitPullRequest,
-    GitPullRequestClosed,
-    GitPullRequestDraft,
-  } from "lucide-svelte";
+  import { ChevronDown } from "lucide-svelte";
 
   import Seo from "$lib/components/Seo.svelte";
   import oss from "$lib/oss.json";
   import { formatTime } from "$lib/utils";
+  import PrIcon from "./PrIcon.svelte";
 
   type PullRequest = {
     org: string;
@@ -24,34 +19,30 @@
   // GitHub's own state colours and icons, with yellow for work in progress.
   const statuses = [
     {
-      key: "merged",
+      key: "merged" as const,
       label: "Merged",
       pulls: oss.merged,
-      icon: GitMerge,
       solid: "bg-[#8250df]",
       text: "text-[#8250df]",
     },
     {
-      key: "open",
+      key: "open" as const,
       label: "In review",
       pulls: oss.open,
-      icon: GitPullRequest,
       solid: "bg-[#1f883d]",
       text: "text-[#1f883d]",
     },
     {
-      key: "progress",
+      key: "progress" as const,
       label: "In progress",
       pulls: oss.progress,
-      icon: GitPullRequestDraft,
       solid: "bg-[#9a6700]",
       text: "text-[#9a6700]",
     },
     {
-      key: "closed",
+      key: "closed" as const,
       label: "Closed",
       pulls: oss.closed,
-      icon: GitPullRequestClosed,
       solid: "bg-[#cf222e]",
       text: "text-[#cf222e]",
     },
@@ -122,7 +113,7 @@
         aria-pressed={filter === status.key}
         on:click={() => (filter = status.key)}
       >
-        <svelte:component this={status.icon} size={15} />
+        <PrIcon status={status.key} size={16} />
         {status.label}
         <span class="num">{status.pulls.length}</span>
       </button>
@@ -151,7 +142,7 @@
                   class="inline-flex items-center gap-1 text-sm font-medium {status.text}"
                   title="{n} {status.label}"
                 >
-                  <svelte:component this={status.icon} size={15} />
+                  <PrIcon status={status.key} size={16} />
                   {n}
                 </span>
               {/each}
@@ -174,7 +165,7 @@
                     class="shrink-0 mt-0.5 {pull.status.text}"
                     title={pull.status.label}
                   >
-                    <svelte:component this={pull.status.icon} size={18} />
+                    <PrIcon status={pull.status.key} size={18} />
                   </span>
                   <span class="min-w-0">
                     <span class="block text-black leading-snug break-words"
