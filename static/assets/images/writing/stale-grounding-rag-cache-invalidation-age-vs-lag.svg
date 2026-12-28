@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 330" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" fill="#171717">
+  <rect width="880" height="330" fill="#ffffff"/>
+  <text x="30" y="36" font-size="16" font-weight="700">An old chunk can be correct, and a stale one can look recent</text>
+  <text x="30" y="76">A. edited long ago, index caught up</text>
+  <line x1="30" y1="116" x2="850" y2="116" stroke="#d4d4d4" stroke-width="1.5"/>
+  <rect x="80" y="104" width="24" height="24" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <rect x="104" y="112" width="746" height="8" fill="#d4d4d4"/>
+  <text x="80" y="150" font-size="13" fill="#ea580c">edit, then indexed minutes later</text>
+  <text x="850" y="150" font-size="13" fill="#737373" text-anchor="end">now: old text, still correct</text>
+  <line x1="30" y1="178" x2="850" y2="178" stroke="#d4d4d4"/>
+  <text x="30" y="212">B. edited yesterday, index missed it</text>
+  <line x1="30" y1="252" x2="850" y2="252" stroke="#d4d4d4" stroke-width="1.5"/>
+  <rect x="600" y="240" width="250" height="24" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="725" y="257" text-anchor="middle" font-size="13">serving the old text</text>
+  <text x="600" y="286" font-size="13" fill="#ea580c">edit</text>
+  <text x="850" y="286" font-size="13" fill="#737373" text-anchor="end">now: wrong</text>
+  <text x="30" y="316" font-size="13" fill="#737373">Orange is time spent out of step with the source. That is what the budget should limit.</text>
+</svg>

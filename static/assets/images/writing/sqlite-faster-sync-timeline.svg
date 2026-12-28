@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" fill="#171717">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#737373"/></marker></defs>
+  <rect width="880" height="400" fill="#ffffff"/>
+  <text x="30" y="36" font-size="16" font-weight="700">Rollback journal: four waits per commit</text>
+  <g stroke="#ea580c" stroke-width="1.5" fill="#fff7ed">
+    <rect x="30" y="56" width="184" height="90" rx="6"/>
+    <rect x="242" y="56" width="184" height="90" rx="6"/>
+    <rect x="454" y="56" width="184" height="90" rx="6"/>
+    <rect x="666" y="56" width="184" height="90" rx="6"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="122" y="84">journal</text><text x="122" y="104" fill="#737373" font-size="13">copy old pages</text>
+    <text x="334" y="84">directory</text><text x="334" y="104" fill="#737373" font-size="13">keep the file name</text>
+    <text x="546" y="84">journal header</text><text x="546" y="104" fill="#737373" font-size="13">mark it complete</text>
+    <text x="758" y="84">database</text><text x="758" y="104" fill="#737373" font-size="13">write new pages</text>
+    <g fill="#ea580c" font-weight="700"><text x="122" y="132">sync 1</text><text x="334" y="132">sync 2</text><text x="546" y="132">sync 3</text><text x="758" y="132">sync 4</text></g>
+  </g>
+  <g stroke="#737373" stroke-width="1.5"><path d="M214,101 H240" marker-end="url(#a)"/><path d="M426,101 H452" marker-end="url(#a)"/><path d="M638,101 H664" marker-end="url(#a)"/></g>
+  <text x="850" y="172" text-anchor="end" fill="#737373" font-size="13">then delete the journal: committed</text>
+  <line x1="30" y1="200" x2="850" y2="200" stroke="#d4d4d4"/>
+  <text x="30" y="236" font-size="16" font-weight="700">WAL with synchronous = FULL: one wait per commit</text>
+  <rect x="30" y="256" width="184" height="90" rx="6" stroke="#ea580c" stroke-width="1.5" fill="#fff7ed"/>
+  <g text-anchor="middle"><text x="122" y="284">WAL file</text><text x="122" y="304" fill="#737373" font-size="13">append new pages</text><text x="122" y="332" fill="#ea580c" font-weight="700">sync 1</text></g>
+  <text x="30" y="372" fill="#737373" font-size="13">committed</text>
+  <path d="M214,301 H452" stroke="#737373" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  <text x="333" y="290" text-anchor="middle" fill="#737373" font-size="13">many commits later</text>
+  <rect x="454" y="256" width="396" height="90" rx="6" stroke="#d4d4d4" stroke-width="1.5" fill="#fafafa"/>
+  <g text-anchor="middle"><text x="652" y="284">checkpoint</text><text x="652" y="304" fill="#737373" font-size="13">copy pages from the WAL to the database</text><text x="652" y="332" fill="#737373" font-size="13">its syncs are shared by all those commits</text></g>
+</svg>

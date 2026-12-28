@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" font-family="ui-monospace, Menlo, Consolas, monospace">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#ea580c" />
+    </marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#737373" />
+    </marker>
+  </defs>
+  <rect width="880" height="400" fill="#ffffff" />
+
+  <!-- instance -->
+  <rect x="310" y="40" width="550" height="336" rx="6" fill="#ffffff" stroke="#d4d4d4" stroke-width="1.5" stroke-dasharray="6 5" />
+  <text x="330" y="66" font-size="14" fill="#737373">EC2 instance (Ubuntu)</text>
+
+  <!-- dns -->
+  <rect x="20" y="40" width="170" height="64" rx="6" fill="#fafafa" stroke="#d4d4d4" stroke-width="1.5" />
+  <text x="105" y="67" font-size="15" fill="#171717" text-anchor="middle">DNS</text>
+  <text x="105" y="89" font-size="13" fill="#737373" text-anchor="middle">name to IPv4</text>
+  <line x1="105" y1="150" x2="105" y2="108" stroke="#737373" stroke-width="1.5" marker-end="url(#g)" />
+  <text x="117" y="134" font-size="13" fill="#737373">1. look up</text>
+
+  <!-- browser -->
+  <rect x="20" y="154" width="170" height="76" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5" />
+  <text x="105" y="187" font-size="15" fill="#171717" text-anchor="middle">Browser</text>
+  <text x="105" y="210" font-size="13" fill="#737373" text-anchor="middle">example.com</text>
+
+  <!-- security group -->
+  <rect x="268" y="112" width="84" height="160" rx="6" fill="#fafafa" stroke="#d4d4d4" stroke-width="1.5" />
+  <text x="310" y="136" font-size="13" fill="#171717" text-anchor="middle">security</text>
+  <text x="310" y="153" font-size="13" fill="#171717" text-anchor="middle">group</text>
+  <text x="310" y="226" font-size="13" fill="#737373" text-anchor="middle">22, 80,</text>
+  <text x="310" y="244" font-size="13" fill="#737373" text-anchor="middle">443 open</text>
+
+  <!-- nginx -->
+  <rect x="410" y="154" width="150" height="76" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5" />
+  <text x="485" y="187" font-size="15" fill="#171717" text-anchor="middle">Nginx</text>
+  <text x="485" y="210" font-size="13" fill="#737373" text-anchor="middle">:80 and :443</text>
+
+  <!-- app -->
+  <rect x="680" y="154" width="160" height="76" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5" />
+  <text x="760" y="187" font-size="15" fill="#171717" text-anchor="middle">Your app</text>
+  <text x="760" y="210" font-size="13" fill="#737373" text-anchor="middle">127.0.0.1:3000</text>
+
+  <!-- request path -->
+  <line x1="190" y1="192" x2="406" y2="192" stroke="#ea580c" stroke-width="1.5" marker-end="url(#a)" />
+  <text x="198" y="182" font-size="13" fill="#171717">2. HTTPS</text>
+  <line x1="560" y1="192" x2="676" y2="192" stroke="#ea580c" stroke-width="1.5" marker-end="url(#a)" />
+  <text x="618" y="182" font-size="13" fill="#171717" text-anchor="middle">3. HTTP</text>
+
+  <!-- pm2 -->
+  <rect x="680" y="292" width="160" height="64" rx="6" fill="#fafafa" stroke="#d4d4d4" stroke-width="1.5" />
+  <text x="760" y="319" font-size="15" fill="#171717" text-anchor="middle">PM2</text>
+  <text x="760" y="341" font-size="13" fill="#737373" text-anchor="middle">supervisor</text>
+  <line x1="760" y1="292" x2="760" y2="234" stroke="#737373" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#g)" />
+  <text x="748" y="268" font-size="13" fill="#737373" text-anchor="end">starts and restarts</text>
+</svg>

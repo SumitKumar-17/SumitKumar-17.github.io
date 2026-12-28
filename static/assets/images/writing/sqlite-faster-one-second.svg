@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 270" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" fill="#171717">
+  <rect width="880" height="270" fill="#ffffff"/>
+  <text x="30" y="36" font-size="16" font-weight="700">One second at a million transfers (drawn to scale)</text>
+  <rect x="30" y="100" width="17" height="70" fill="#ea580c"/>
+  <rect x="47" y="100" width="803" height="70" rx="6" fill="#fafafa" stroke="#d4d4d4" stroke-width="1.5"/>
+  <path d="M38.500,98 V76 H56" fill="none" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="62" y="81" fill="#ea580c">about 21 ms: 35 syncs of 0.6 ms</text>
+  <text x="448" y="132" text-anchor="middle">about 979 ms of CPU work</text>
+  <text x="448" y="154" text-anchor="middle" fill="#737373" font-size="13">find pages, walk B-trees, update balances</text>
+  <text x="30" y="192" fill="#737373" font-size="13">0 ms</text>
+  <text x="850" y="192" text-anchor="end" fill="#737373" font-size="13">1000 ms</text>
+  <text x="30" y="226">979 ms x 5.4 GHz = 5.3 billion cycles, or about 5,300 per transfer</text>
+  <text x="30" y="250" fill="#737373" font-size="13">Making every sync free would now save only about 2% of the second.</text>
+</svg>

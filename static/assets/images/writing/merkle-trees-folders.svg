@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 370" font-family="ui-monospace, Menlo, Consolas, monospace">
+  <title>Folder hashes on the laptop and the server</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#737373" /></marker>
+    <marker id="arrow-on" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c" /></marker>
+  </defs>
+  <rect width="880" height="370" fill="#ffffff" />
+  <text x="20" y="32" font-size="15" fill="#171717" text-anchor="start" font-weight="700">laptop</text>
+  <line x1="222" y1="102" x2="67" y2="152" stroke="#ea580c" stroke-width="1.5" />
+  <line x1="222" y1="102" x2="169" y2="152" stroke="#a3a3a3" stroke-width="1.5" />
+  <line x1="222" y1="102" x2="271" y2="152" stroke="#a3a3a3" stroke-width="1.5" />
+  <line x1="222" y1="102" x2="373" y2="152" stroke="#a3a3a3" stroke-width="1.5" />
+  <rect x="162" y="50" width="120" height="52" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5" />
+  <text x="222.0" y="71.5" font-size="13" fill="#171717" text-anchor="middle">(root)</text>
+  <text x="222.0" y="89.5" font-size="13" fill="#737373" text-anchor="middle">ec3afe</text>
+  <rect x="20" y="152" width="94" height="52" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5" />
+  <text x="67.0" y="173.6" font-size="13" fill="#171717" text-anchor="middle">api</text>
+  <text x="67.0" y="191.6" font-size="13" fill="#737373" text-anchor="middle">35ba2f</text>
+  <rect x="122" y="152" width="94" height="52" rx="6" fill="#fafafa" stroke="#d4d4d4" stroke-width="1.5" />
+  <text x="169.0" y="173.6" font-size="13" fill="#171717" text-anchor="middle">db</text>
+  <text x="169.0" y="191.6" font-size="13" fill="#737373" text-anchor="middle">28a746</text>
+  <rect x="224" y="152" width="94" height="52" rx="6" fill="#fafafa" stroke="#d4d4d4" stroke-width="1.5" />
+  <text x="271.0" y="173.6" font-size="13" fill="#171717" text-anchor="middle">web</text>
+  <text x="271.0" y="191.6" font-size="13" fill="#737373" text-anchor="middle">591af2</text>
+  <rect x="326" y="152" width="94" height="52" rx="6" fill="#fafafa" stroke="#d4d4d4" stroke-width="1.5" />
+  <text x="373.0" y="173.6" font-size="13" fill="#171717" text-anchor="middle">main.go</text>
+  <text x="373.0" y="191.6" font-size="13" fill="#737373" text-anchor="middle">df1d03</text>
+  <line x1="67" y1="204" x2="67" y2="254" stroke="#ea580c" stroke-width="1.5" />
+  <line x1="67" y1="204" x2="169" y2="254" stroke="#a3a3a3" stroke-width="1.5" />
+  <line x1="67" y1="204" x2="271" y2="254" stroke="#a3a3a3" stroke-width="1.5" />
+  <rect x="20" y="254" width="94" height="52" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5" />
+  <text x="67.0" y="275.6" font-size="13" fill="#171717" text-anchor="middle">auth.go</text>
+  <text x="67.0" y="293.6" font-size="13" fill="#737373" text-anchor="middle">44b349</text>
+  <rect x="122" y="254" width="94" height="52" rx="6" fill="#fafafa" stroke="#d4d4d4" stroke-width="1.5" />
+  <text x="169.0" y="275.6" font-size="13" fill="#171717" text-anchor="middle">routes.go</text>
+  <text x="169.0" y="293.6" font-size="13" fill="#737373" text-anchor="middle">6988a9</text>
+  <rect x="224" y="254" width="94" height="52" rx="6" fill="#fafafa" stroke="#d4d4d4" stroke-width="1.5" />
+  <text x="271.0" y="275.6" font-size="13" fill="#171717" text-anchor="middle">users.go</text>
+  <text x="271.0" y="293.6" font-size="13" fill="#737373" text-anchor="middle">1f795f</text>
+  <text x="456" y="32" font-size="15" fill="#171717" text-anchor="start" font-weight="700">server</text>
+  <line x1="658" y1="102" x2="503" y2="152" stroke="#ea580c" stroke-width="1.5" />
+  <line x1="658" y1="102" x2="605" y2="152" stroke="#a3a3a3" stroke-width="1.5" />
+  <line x1="658" y1="102" x2="707" y2="152" stroke="#a3a3a3" stroke-width="1.5" />
+  <line x1="658" y1="102" x2="809" y2="152" stroke="#a3a3a3" stroke-width="1.5" />
+  <rect x="598" y="50" width="120" height="52" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5" />
+  <text x="658.0" y="71.5" font-size="13" fill="#171717" text-anchor="middle">(root)</text>
+  <text x="658.0" y="89.5" font-size="13" fill="#737373" text-anchor="middle">056f14</text>
+  <rect x="456" y="152" width="94" height="52" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5" />
+  <text x="503.0" y="173.6" font-size="13" fill="#171717" text-anchor="middle">api</text>
+  <text x="503.0" y="191.6" font-size="13" fill="#737373" text-anchor="middle">bae4d4</text>
+  <rect x="558" y="152" width="94" height="52" rx="6" fill="#fafafa" stroke="#d4d4d4" stroke-width="1.5" />
+  <text x="605.0" y="173.6" font-size="13" fill="#171717" text-anchor="middle">db</text>
+  <text x="605.0" y="191.6" font-size="13" fill="#737373" text-anchor="middle">28a746</text>
+  <rect x="660" y="152" width="94" height="52" rx="6" fill="#fafafa" stroke="#d4d4d4" stroke-width="1.5" />
+  <text x="707.0" y="173.6" font-size="13" fill="#171717" text-anchor="middle">web</text>
+  <text x="707.0" y="191.6" font-size="13" fill="#737373" text-anchor="middle">591af2</text>
+  <rect x="762" y="152" width="94" height="52" rx="6" fill="#fafafa" stroke="#d4d4d4" stroke-width="1.5" />
+  <text x="809.0" y="173.6" font-size="13" fill="#171717" text-anchor="middle">main.go</text>
+  <text x="809.0" y="191.6" font-size="13" fill="#737373" text-anchor="middle">df1d03</text>
+  <line x1="503" y1="204" x2="503" y2="254" stroke="#ea580c" stroke-width="1.5" />
+  <line x1="503" y1="204" x2="605" y2="254" stroke="#a3a3a3" stroke-width="1.5" />
+  <line x1="503" y1="204" x2="707" y2="254" stroke="#a3a3a3" stroke-width="1.5" />
+  <rect x="456" y="254" width="94" height="52" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5" />
+  <text x="503.0" y="275.6" font-size="13" fill="#171717" text-anchor="middle">auth.go</text>
+  <text x="503.0" y="293.6" font-size="13" fill="#737373" text-anchor="middle">dec8c3</text>
+  <rect x="558" y="254" width="94" height="52" rx="6" fill="#fafafa" stroke="#d4d4d4" stroke-width="1.5" />
+  <text x="605.0" y="275.6" font-size="13" fill="#171717" text-anchor="middle">routes.go</text>
+  <text x="605.0" y="293.6" font-size="13" fill="#737373" text-anchor="middle">6988a9</text>
+  <rect x="660" y="254" width="94" height="52" rx="6" fill="#fafafa" stroke="#d4d4d4" stroke-width="1.5" />
+  <text x="707.0" y="275.6" font-size="13" fill="#171717" text-anchor="middle">users.go</text>
+  <text x="707.0" y="293.6" font-size="13" fill="#737373" text-anchor="middle">1f795f</text>
+  <line x1="440" y1="20" x2="440" y2="316" stroke="#a3a3a3" stroke-width="1.5" />
+  <text x="20" y="346" font-size="13" fill="#ea580c" text-anchor="start">orange: hashes differ, follow it</text>
+  <text x="456" y="346" font-size="13" fill="#737373" text-anchor="start">grey: hashes match, skip it</text>
+</svg>
