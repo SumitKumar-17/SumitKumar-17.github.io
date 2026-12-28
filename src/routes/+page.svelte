@@ -37,15 +37,32 @@
   description="Final-year dual degree (B.Tech + M.Tech) CS student at IIT Kharagpur. Building systems, databases, compilers, and things I get too invested in."
 />
 
-<p
-  class="layout-md text-black text-xl leading-tight font-light mb-16"
-  id="sumit-is"
->
-  <span class="g">is a</span> student<span class="g">,</span><br />
-  researcher<span class="g">,</span><br />
-  systems tinkerer<span class="g">, and</span><br />
-  builder<span class="g">.</span>
-</p>
+<div class="layout-md intro">
+  <div class="intro-text">
+    <p class="text-black text-2xl leading-snug font-light" id="sumit-is">
+      <span class="g">is a</span> student<span class="g">,</span><br />
+      researcher<span class="g">,</span><br />
+      systems tinkerer<span class="g">, and</span><br />
+      builder<span class="g">.</span>
+    </p>
+
+    <div class="flex flex-wrap gap-2 mt-7">
+      <a class="pill pill-dark" href="/resume">Resume</a>
+      <a class="pill" href="/projects">Projects</a>
+      <a class="pill" href="/writing">Writing</a>
+      <a class="pill" href="/oss">Open source</a>
+    </div>
+  </div>
+
+  <img
+    class="portrait"
+    src="/assets/images/site/sumit.webp"
+    alt="Sumit Kumar in a navy hoodie, with a lake and hills behind him"
+    width="800"
+    height="1000"
+    fetchpriority="high"
+  />
+</div>
 
 <div class="layout-md text-lg space-y-14">
   <div class="space-y-5">
@@ -64,7 +81,7 @@
 
     <p>
       I like working on <em>systems</em> - databases, compilers, distributed systems,
-      GPU and AI infra and other lots of things. I have a habit of turning ordinary
+      GPU and AI infra and other lots of other things. I have a habit of turning ordinary
       course assignments, or a small tool I needed, into projects I get way too invested
       in.
     </p>
@@ -150,18 +167,32 @@
     @apply text-neutral-400;
   }
 
+  /* Photo above the words on a phone, beside them from tablet width. */
+  .intro {
+    @apply flex flex-col-reverse gap-8 mb-16;
+    @apply sm:flex-row sm:items-center sm:justify-between sm:gap-12;
+  }
+
+  .portrait {
+    @apply w-48 sm:w-64 h-auto rounded-2xl shadow-lg ring-1 ring-black/5;
+    @apply shrink-0;
+  }
+
+  .pill {
+    @apply rounded-full border border-neutral-300 px-4 py-1.5 text-sm;
+    @apply font-medium text-black transition-colors;
+    @apply hover:border-neutral-900;
+  }
+
+  .pill-dark {
+    @apply border-neutral-900 bg-neutral-900 text-white hover:bg-neutral-700;
+  }
+
   em {
     @apply font-serif text-[110%] leading-[100%];
   }
 
   .project-pair {
     @apply grid sm:grid-cols-[1fr,2fr] gap-y-1 -mx-3 px-3 py-2 hover:bg-neutral-100 transition-colors;
-  }
-
-  /* Correction for vertical navigation links on mobile. */
-  @media (max-width: 420px) {
-    #sumit-is {
-      @apply -mt-10;
-    }
   }
 </style>
