@@ -5,7 +5,7 @@
   import { browser, dev } from "$app/environment";
   import { injectAnalytics } from "@vercel/analytics/sveltekit";
 
-  import { fly } from "svelte/transition";
+  import { fade } from "svelte/transition";
 
   injectAnalytics({ mode: dev ? "development" : "production" });
 
@@ -32,11 +32,9 @@
     <slot />
   </main>
 {:else}
+  <!-- Fade only: a moving <main> would drag position: fixed children with it. -->
   {#key data.pathname}
-    <main
-      in:fly={{ x: -10, duration: 350, delay: 350 }}
-      out:fly={{ y: 5, duration: 350 }}
-    >
+    <main in:fade={{ duration: 350, delay: 350 }} out:fade={{ duration: 350 }}>
       <slot />
     </main>
   {/key}
