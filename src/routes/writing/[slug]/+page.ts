@@ -24,5 +24,20 @@ export const load: PageLoad = ({ params }) => {
   if (!id) {
     throw error(404, "Post not found");
   }
-  return { post: posts[id] };
+  // Neighbours by date, for the links under the post.
+  const ordered = Object.keys(posts).sort(
+    (a, b) =>
+      new Date(posts[a].date).getTime() - new Date(posts[b].date).getTime(),
+  );
+  const link = (key: string | undefined) =>
+    key
+      ? { slug: trimName(key) as string, title: posts[key].title as string }
+      : null;
+  const index = ordered.indexOf(id);
+
+  return {
+    post: posts[id],
+    older: link(ordered[index - 1]),
+    newer: link(ordered[index + 1]),
+  };
 };
