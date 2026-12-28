@@ -33,6 +33,11 @@ body {
   @apply /* antialiased */ py-12 sm:py-24 md:py-32 text-neutral-700 bg-white;
 }
 
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d4d4d4 transparent;
+}
+
 ::selection {
   @apply bg-neutral-200;
 }

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" font-family="ui-monospace, Menlo, Consolas, monospace">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#737373" /></marker></defs>
+  <rect width="880" height="430" fill="#ffffff" />
+  <text x="30" y="34" font-size="16" fill="#171717" text-anchor="start" font-weight="700">Two rounds, one after the other</text>
+  <text x="30" y="80" font-size="14" fill="#171717" text-anchor="start">users row</text>
+  <text x="30" y="130" font-size="14" fill="#171717" text-anchor="start">email index</text>
+  <text x="30" y="180" font-size="14" fill="#171717" text-anchor="start">txn record</text>
+  <rect x="160" y="56" width="260" height="38" rx="6" stroke="#d4d4d4" stroke-width="1.5" fill="#fafafa" />
+  <text x="290" y="80" font-size="14" fill="#171717" text-anchor="middle">replicate intent</text>
+  <rect x="160" y="106" width="260" height="38" rx="6" stroke="#d4d4d4" stroke-width="1.5" fill="#fafafa" />
+  <text x="290" y="130" font-size="14" fill="#171717" text-anchor="middle">replicate intent</text>
+  <rect x="430" y="156" width="260" height="38" rx="6" stroke="#d4d4d4" stroke-width="1.5" fill="#fafafa" />
+  <text x="560" y="180" font-size="14" fill="#171717" text-anchor="middle">replicate committed</text>
+  <line x1="690" y1="50" x2="690" y2="204" stroke="#737373" stroke-width="1.5" stroke-dasharray="5 4" />
+  <text x="702" y="130" font-size="14" fill="#171717" text-anchor="start">client gets OK</text>
+  <line x1="30" y1="222" x2="850" y2="222" stroke="#d4d4d4" stroke-width="1.5" />
+  <text x="30" y="254" font-size="16" fill="#171717" text-anchor="start" font-weight="700">Parallel commits, one round</text>
+  <text x="30" y="300" font-size="14" fill="#171717" text-anchor="start">users row</text>
+  <text x="30" y="350" font-size="14" fill="#171717" text-anchor="start">email index</text>
+  <text x="30" y="400" font-size="14" fill="#171717" text-anchor="start">txn record</text>
+  <rect x="160" y="276" width="260" height="38" rx="6" stroke="#ea580c" stroke-width="1.5" fill="#fff7ed" />
+  <text x="290" y="300" font-size="14" fill="#171717" text-anchor="middle">replicate intent</text>
+  <rect x="160" y="326" width="260" height="38" rx="6" stroke="#ea580c" stroke-width="1.5" fill="#fff7ed" />
+  <text x="290" y="350" font-size="14" fill="#171717" text-anchor="middle">replicate intent</text>
+  <rect x="160" y="376" width="260" height="38" rx="6" stroke="#ea580c" stroke-width="1.5" fill="#fff7ed" />
+  <text x="290" y="400" font-size="14" fill="#171717" text-anchor="middle">replicate staging</text>
+  <line x1="420" y1="268" x2="420" y2="420" stroke="#737373" stroke-width="1.5" stroke-dasharray="5 4" />
+  <text x="432" y="300" font-size="14" fill="#171717" text-anchor="start">client gets OK</text>
+  <rect x="430" y="376" width="260" height="38" rx="6" stroke="#d4d4d4" stroke-width="1.5" fill="#fafafa" />
+  <text x="560" y="400" font-size="14" fill="#171717" text-anchor="middle">mark committed</text>
+  <text x="702" y="400" font-size="14" fill="#737373" text-anchor="start">in background</text>
+</svg>

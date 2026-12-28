@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 410" font-family="ui-monospace, Menlo, Consolas, monospace">
+  <title>Where the new email address lives before and after a crash</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#737373" /></marker>
+    <marker id="arrow-on" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c" /></marker>
+  </defs>
+  <rect width="880" height="410" fill="#ffffff" />
+  <text x="304.0" y="32" font-size="14" fill="#171717" text-anchor="middle" font-weight="700">pages in memory</text>
+  <text x="532.0" y="32" font-size="14" fill="#171717" text-anchor="middle" font-weight="700">log on disk</text>
+  <text x="760.0" y="32" font-size="14" fill="#171717" text-anchor="middle" font-weight="700">tables on disk</text>
+  <text x="16" y="82" font-size="14" fill="#171717" text-anchor="start">1. update</text>
+  <rect x="200" y="50" width="208" height="54" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5" />
+  <text x="304.0" y="72.5" font-size="13" fill="#171717" text-anchor="middle">d2@l.e</text>
+  <text x="304.0" y="90.5" font-size="13" fill="#737373" text-anchor="middle">dirty</text>
+  <rect x="428" y="50" width="208" height="54" rx="6" fill="#fafafa" stroke="#d4d4d4" stroke-width="1.5" stroke-dasharray="5,4" />
+  <text x="532.0" y="81.5" font-size="13" fill="#171717" text-anchor="middle">(empty)</text>
+  <rect x="656" y="50" width="208" height="54" rx="6" fill="#fafafa" stroke="#d4d4d4" stroke-width="1.5" />
+  <text x="760.0" y="72.5" font-size="13" fill="#171717" text-anchor="middle">d@l.e</text>
+  <text x="760.0" y="90.5" font-size="13" fill="#737373" text-anchor="middle">old</text>
+  <text x="16" y="152" font-size="14" fill="#171717" text-anchor="start">2. commit</text>
+  <rect x="200" y="120" width="208" height="54" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5" />
+  <text x="304.0" y="142.6" font-size="13" fill="#171717" text-anchor="middle">d2@l.e</text>
+  <text x="304.0" y="160.6" font-size="13" fill="#737373" text-anchor="middle">dirty</text>
+  <rect x="428" y="120" width="208" height="54" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5" />
+  <text x="532.0" y="142.6" font-size="13" fill="#171717" text-anchor="middle">d@l.e -&gt; d2@l.e</text>
+  <text x="532.0" y="160.6" font-size="13" fill="#737373" text-anchor="middle">synced</text>
+  <rect x="656" y="120" width="208" height="54" rx="6" fill="#fafafa" stroke="#d4d4d4" stroke-width="1.5" />
+  <text x="760.0" y="142.6" font-size="13" fill="#171717" text-anchor="middle">d@l.e</text>
+  <text x="760.0" y="160.6" font-size="13" fill="#737373" text-anchor="middle">old</text>
+  <text x="16" y="222" font-size="14" fill="#171717" text-anchor="start">3. crash</text>
+  <rect x="200" y="190" width="208" height="54" rx="6" fill="#fafafa" stroke="#d4d4d4" stroke-width="1.5" stroke-dasharray="5,4" />
+  <text x="304.0" y="221.6" font-size="13" fill="#171717" text-anchor="middle">(gone)</text>
+  <rect x="428" y="190" width="208" height="54" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5" />
+  <text x="532.0" y="212.6" font-size="13" fill="#171717" text-anchor="middle">d@l.e -&gt; d2@l.e</text>
+  <text x="532.0" y="230.6" font-size="13" fill="#737373" text-anchor="middle">survives</text>
+  <rect x="656" y="190" width="208" height="54" rx="6" fill="#fafafa" stroke="#d4d4d4" stroke-width="1.5" />
+  <text x="760.0" y="212.6" font-size="13" fill="#171717" text-anchor="middle">d@l.e</text>
+  <text x="760.0" y="230.6" font-size="13" fill="#737373" text-anchor="middle">old</text>
+  <text x="16" y="292" font-size="14" fill="#171717" text-anchor="start">4. replay</text>
+  <rect x="200" y="260" width="208" height="54" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5" />
+  <text x="304.0" y="282.6" font-size="13" fill="#171717" text-anchor="middle">d2@l.e</text>
+  <text x="304.0" y="300.6" font-size="13" fill="#737373" text-anchor="middle">rebuilt from log</text>
+  <rect x="428" y="260" width="208" height="54" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5" />
+  <text x="532.0" y="282.6" font-size="13" fill="#171717" text-anchor="middle">d@l.e -&gt; d2@l.e</text>
+  <text x="532.0" y="300.6" font-size="13" fill="#737373" text-anchor="middle">read at startup</text>
+  <rect x="656" y="260" width="208" height="54" rx="6" fill="#fafafa" stroke="#d4d4d4" stroke-width="1.5" />
+  <text x="760.0" y="282.6" font-size="13" fill="#171717" text-anchor="middle">d@l.e</text>
+  <text x="760.0" y="300.6" font-size="13" fill="#737373" text-anchor="middle">old, for now</text>
+  <text x="16" y="362" font-size="14" fill="#171717" text-anchor="start">5. checkpoint</text>
+  <rect x="200" y="330" width="208" height="54" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5" />
+  <text x="304.0" y="352.6" font-size="13" fill="#171717" text-anchor="middle">d2@l.e</text>
+  <text x="304.0" y="370.6" font-size="13" fill="#737373" text-anchor="middle">clean</text>
+  <rect x="428" y="330" width="208" height="54" rx="6" fill="#fafafa" stroke="#d4d4d4" stroke-width="1.5" stroke-dasharray="5,4" />
+  <text x="532.0" y="361.6" font-size="13" fill="#171717" text-anchor="middle">(reusable)</text>
+  <rect x="656" y="330" width="208" height="54" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5" />
+  <text x="760.0" y="352.6" font-size="13" fill="#171717" text-anchor="middle">d2@l.e</text>
+  <text x="760.0" y="370.6" font-size="13" fill="#737373" text-anchor="middle">up to date</text>
+</svg>
