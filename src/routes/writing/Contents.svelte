@@ -97,7 +97,8 @@
       @apply block fixed top-32 text-sm overflow-y-auto;
       left: calc(50% + 24rem);
       width: 11.5rem;
-      max-height: calc(100vh - 12rem);
+      max-height: calc(100vh - 9rem);
+      scrollbar-width: none;
     }
   }
 </style>
