@@ -2,37 +2,42 @@
 title: "Deconstructing a Masterclass: Postgres 42,000x Slower"
 date: 2025-08-04
 topic: Technology
-lead:
-  A breakdown of a brilliant and hilarious article on negative performance
-  tuning in PostgreSQL.
+lead: >-
+  Jacob Jackson made Postgres 42,000 times slower using only its settings. It is
+  a great way to learn how it works.
 ---
 
-I just came across an absolutely brilliant and hilarious blog post by Jacob
-Jackson titled
-["Making Postgres 42,000x slower because I am unemployed"](https://byteofdev.com/posts/making-postgres-slow/).
+Most tuning posts fight for a few percent more speed. Jacob Jackson went the
+other way.
 
-It's a refreshing take on performance tuning. Instead of the usual struggle for
-marginal gains, the author embarks on a mission to completely destroy a
-database's performance using only its configuration file. The beauty of it is
-how much it teaches you about Postgres internals by showing exactly how to break
-them - a masterclass in reverse-engineering performance. I was drawn to it given
-my own interest in databases.
+In
+["Making Postgres 42,000x slower because I am unemployed"](https://byteofdev.com/posts/making-postgres-slow/),
+the goal is to ruin performance using only the configuration file. No deleted
+indexes, no broken queries.
 
-**The major tweaks used to kill performance:**
+It works because every setting that can hurt you is one that normally helps you.
 
-- **Destroying the cache** - gutting `shared_buffers` to its minimum, forcing
-  nearly every query to read from disk instead of memory.
-- **Weaponizing background work** - reconfiguring `autovacuum` to run constantly
-  and aggressively, creating perpetual busywork.
-- **Making writes inefficient** - manipulating the write-ahead log so every
-  write forces frequent, expensive flush-to-disk checkpoints.
-- **Tricking the query planner** - setting `random_page_cost` absurdly high so
-  Postgres believes a full table scan is always faster than an index lookup,
-  without even deleting the indexes.
-- **Creating an I/O bottleneck** - forcing all disk I/O through a single,
-  overwhelmed worker thread.
+## How to ruin it
 
-The final result: a staggering 42,000x slowdown. It's one of the best articles
-I've read on database internals precisely because it approaches the problem from
-such a destructive angle - you learn more about making Postgres fast by reading
-exactly how to make it slow. Strongly recommend it.
+**Take away the cache.** `shared_buffers` is the memory Postgres uses to keep
+pages close. Shrink it to the minimum and almost every query goes to disk.
+
+**Make cleanup never stop.** Autovacuum clears out dead rows in the background.
+Set it to run all the time and aggressively, and it competes with your queries.
+
+**Make every write expensive.** Changes to the write-ahead log settings can
+force constant checkpoints, each one flushing data to disk.
+
+**Lie to the query planner.** `random_page_cost` tells the planner how expensive
+a random read is. Set it absurdly high and Postgres decides reading the whole
+table beats using an index, even though the index is still there.
+
+**Squeeze the I/O.** Send all disk work through a single worker.
+
+## Why read it
+
+The end result is a slowdown of 42,000 times. You come away knowing what each of
+these settings is for, because you have seen what happens when it goes wrong.
+
+I care a lot about database internals, and this is one of the best things I've
+read on them.

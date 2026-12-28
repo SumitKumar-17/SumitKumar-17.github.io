@@ -2,59 +2,75 @@
 title: Why Your Database Has a Write-Ahead Log
 date: 2026-09-05
 topic: Technology
-lead:
-  A single row update can mean rewriting a dozen index pages - the write-ahead
-  log is the trick that keeps that fast anyway.
+lead: >-
+  Saving one row can mean touching many places on disk. The write-ahead log lets
+  a database say "saved" after writing just one of them.
 ---
 
-Say you're updating one row in a table with a couple of indexes on it. That
-single `UPDATE` doesn't touch one B+ tree - it touches every index that covers a
-changed column, each of which might mean a random write to a completely
-different part of the disk. Do all of that before telling the client "saved,"
-and every write in your app is now paying for a handful of scattered disk I/Os
-in serial. That's the problem the write-ahead log (WAL) exists to solve, and the
-mechanism behind it is one of those things that's obvious in hindsight once
-you've seen it laid out.
+You change one row in a table that has a few indexes. It feels like one write.
+
+It isn't. The table is stored in a B+ tree, and so is every index. If the column
+you changed is indexed, that index has to change too. Each of those pages can
+sit in a different corner of the disk.
+
+Now say the database writes all of them before it tells you "saved". Every
+`UPDATE` in your app waits for several scattered disk writes, one after another.
+
+That is slow. The fix is called a write-ahead log, or WAL.
 
 ![How a write-ahead log defers B+ tree updates: dirty pages stay in the in-memory buffer while a single sequential WAL entry is committed to disk, and the tree pages are only flushed later on eviction or checkpoint](/assets/images/writing/wal.png)
 
-**The trick is deferral, not avoidance.** When a write comes in, the database
-still walks the B+ tree, still loads the relevant leaf pages into its in-memory
-buffer, and still applies the change there - but it marks those pages **dirty**
-instead of flushing them to disk immediately. If the update touches ten indexes,
-that's ten dirty pages sitting in memory, none of them written back yet.
+## Change the pages in memory
 
-**What actually hits disk is one compact log entry.** Instead of the full set of
-page writes, the database appends a single record to a sequential file: a
-sequence number, which table and row, and just the delta - old value, new value,
-not a full copy of the row. That one sequential write is the only I/O the client
-waits on before getting back "committed." Ten logical page updates collapse into
-one physical write.
+The database still walks the B+ tree and loads the pages it needs into memory.
+It makes the change there.
 
-**Sequential writes being fast is a hard-drive-era optimization, but it still
-pays off.** On spinning disks, sequential I/O was routinely an order of
-magnitude (or more) faster than random I/O, which is most of why WALs exist in
-the first place. SSDs erase a lot of that gap, but you still come out ahead
-simply because you did one write instead of several.
+What it doesn't do is write those pages back right away. It marks them
+**dirty**, which means "newer than the copy on disk". If your update touches ten
+indexes, you now have ten dirty pages in memory and none of them saved.
 
-**The dirty pages get written back eventually, not never.** Typically that
-happens when a page is evicted from the buffer cache to make room for something
-else - if the evicted page is dirty, it has to be flushed to disk first; if it's
-clean, it just gets dropped. Checkpointing does the same thing proactively on a
-schedule, rather than waiting for cache pressure to force it.
+That is fast, and it is also dangerous. Pull the power cord and the change is
+gone.
 
-**The log itself can't grow forever**, so it's bounded and reused like a ring
-buffer. Once a checkpoint confirms a given change is durably reflected in the
-actual table/index pages on disk, that segment of the log is dead weight - it
-gets reclaimed for new entries.
+## Write down what you did
 
-**And that log is the whole reason crash recovery works.** During normal
-operation, all of this is invisible - dirty pages just live in memory until
-they're flushed. But if the server crashes with dirty pages still un-flushed,
-those changes only exist in the WAL, not in the tree itself. On restart, the
-database replays the log forward from the last checkpoint to rebuild exactly the
-state it had already told clients was committed. Without that, "committed" would
-just mean "in memory, probably," which is a promise you can't actually keep.
+So before answering you, the database adds one small record to the end of a
+file. The record holds a sequence number, the table and row, and what changed:
+the old value and the new one.
+
+That file is the log. Once the record is safely on disk, the database can say
+"committed". You waited for one write instead of ten.
+
+Appending to the end of a file is also the cheapest kind of write. On spinning
+disks, writing in sequence was often ten times faster than jumping around. SSDs
+close much of that gap, but one write still beats several.
+
+## The pages get written later
+
+Dirty pages don't stay in memory forever. They reach the disk in two ways.
+
+- The database needs room in memory, so it throws a page out. A dirty page has
+  to be written first. A clean one is just dropped.
+- A **checkpoint** runs on a schedule and writes dirty pages out before memory
+  forces the issue.
+
+## The log can't grow forever
+
+After a checkpoint, the changes are in the real table and index pages. The old
+part of the log has done its job, so the database reuses that space. It works
+like a ring.
+
+## Why this survives a crash
+
+On a normal day you never notice any of this.
+
+Then the server dies with dirty pages still in memory. Those changes are not in
+the tree. They are only in the log.
+
+When the database starts again, it reads the log from the last checkpoint and
+applies each change. It ends up in exactly the state it had promised you.
+
+Without the log, "committed" would mean "in memory, probably".
 
 Source: [this video walkthrough](https://www.youtube.com/watch?v=s3hKYMOpp3E),
-which is where the B+ tree diagram framing above comes from.
+which is where the B+ tree framing in the diagram comes from.

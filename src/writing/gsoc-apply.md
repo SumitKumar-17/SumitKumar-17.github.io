@@ -2,21 +2,20 @@
 title: GSoC Application
 date: 2025-04-28
 topic: Technology
-lead:
-  My GSoC 2025 applications to Postgres, LLVM, and libssh - and how they turned
-  out.
+lead: >-
+  I applied to Postgres, LLVM and libssh for Google Summer of Code 2025. Here is
+  how that went.
 ---
 
-So for 2025, I had applied for three GSoC projects: Postgres, LLVM, and libssh.
+For Google Summer of Code 2025 I applied to three projects: one each with
+Postgres, LLVM and libssh.
 
-But a few days ago, I found out that the project I'd applied to under Postgres
-had been removed from the official Postgres projects list. Why the hell was it
-removed? It would've felt somewhat less bad if I just wasn't selected for it.
-But no - it was removed even before May 8, the contributors announcement date.
+Then I found out that the Postgres project I had applied for was gone. It had
+been removed from the official project list, before the May 8 announcement had
+even happened.
 
-:( shhh
+Not being selected would have felt better than that. :( shhh
 
-Let's see if I can get selected in the other two, or if I'm getting rejected
-again.
+That left two chances.
 
-**Update (May 9, 2025):** Rejected in all proposals. (︶︹︺)
+**Update, May 9, 2025:** all three were rejected. (︶︹︺)

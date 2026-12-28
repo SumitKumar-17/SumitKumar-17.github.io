@@ -2,61 +2,79 @@
 title: Raft, or How a Cluster Agrees on One Truth
 date: 2026-09-01
 topic: Technology
-lead:
-  Notes on the Raft consensus algorithm - what it's actually solving, and why
-  "just have a leader" turns out to be the easy 10% of the problem.
+lead: >-
+  Getting several machines to agree on one value is harder than it sounds. This
+  is how Raft does it.
 ---
 
-Start with the dumbest possible way to store some piece of data: one file, on
-one server. Works great until that server (or its whole datacenter) goes down,
-and now the data is just gone. The obvious fix - run several copies on several
-machines - immediately creates a worse problem: what happens when server A says
-the value is 12, server B says 23, and server C says 10? You need every node to
-agree on one state, and getting a set of unreliable machines to agree on
-anything is exactly the problem Raft exists to solve.
+Put your data in one file on one server. It works well until that server dies,
+and then your data is gone.
 
-**The log is the whole idea.** Every node keeps an ordered log of operations,
-not the data itself. If two nodes have the same log, replayed in the same order,
-they end up in the same state - so "keep the data consistent" reduces to "keep
-the log consistent." Everything else in Raft is machinery built to protect that
-one property.
+So you keep copies on three servers. Now you have a new problem. Server A says
+the value is 12. Server B says 23. Server C says 10. Which one is right?
 
-**Leader election** is how the cluster decides who's allowed to add to the log.
-One node is the leader and sends heartbeats to the others; if a follower stops
-hearing from it within a timeout, it becomes a candidate and requests votes. The
-timeout is deliberately randomized per node - if every follower noticed the
-leader's death at the same instant, they'd all become candidates simultaneously
-and split the vote forever. A follower also refuses to vote for a candidate
-whose log is shorter (i.e., staler) than its own, which is what stops a node
-with old data from ever becoming leader.
+The servers need to agree, even while some of them are slow, crashed or cut off
+from the others. Raft is an algorithm for exactly that.
 
-**Committing an entry is a two-phase handshake**, not a single broadcast. The
-leader appends a new entry to its own log and ships it to followers, who append
-it too - but "appended" isn't "committed." Only once a _majority_ of nodes
-confirm they've appended it does the leader mark it committed and tell everyone
-to do the same. This is what protects against the case where the leader reaches
-exactly one follower before the rest of the cluster drops off: that lone
-follower's copy is provisional until a real majority has it.
+## Agree on the steps, not the result
 
-**Partitions and rejoining nodes** are handled by walking backward. If a
-follower comes back after being offline and the leader tries to hand it entry
-#6, but it only has up to #3, appending #6 directly would leave a gap. So the
-leader sends the previous entry's index/term alongside each new one; if the
-follower doesn't recognize that previous entry, it rejects the append, and the
-leader retries one entry earlier. This repeats until they land on an entry both
-sides agree on, then replication catches up from there.
+Raft doesn't compare the data itself. Each server keeps a **log**: an ordered
+list of operations such as "set x to 12".
 
-The part I found genuinely elegant is that this generalizes past "database log":
-Raft doesn't care what the log entries _mean_ - swap the log-replaying step for
-any finite state machine, and every node ends up in the same state given the
-same sequence of inputs. That's the actual abstraction, and it's why the same
-algorithm backs everything from key-value stores to config managers to sharded
-SQL databases like CockroachDB and YugabyteDB, each just running many
-independent Raft groups side by side.
+If two servers start empty and apply the same operations in the same order, they
+end up with the same data. So the question "is the data the same?" becomes "is
+the log the same?". Everything else in Raft protects the log.
 
-Sources: Diego Ongaro and John Ousterhout's original paper,
+## Pick one server to be in charge
+
+Only one server, the **leader**, may add to the log. It sends regular heartbeats
+to the others, which are called followers.
+
+If a follower stops hearing heartbeats, it assumes the leader is gone. It
+becomes a candidate and asks the others for votes.
+
+Each follower waits a slightly different, random time before doing this. If they
+all noticed at once, they would all run for leader, split the vote, and repeat.
+
+A follower also refuses to vote for a candidate whose log is older than its own.
+"Older" means the last entry comes from an earlier term, or from the same term
+with a shorter log. This stops a server with stale data from taking over.
+
+## Appended is not committed
+
+The leader adds an entry to its own log and sends it to the followers. They add
+it too. The entry still isn't final.
+
+It becomes **committed** only when a majority of servers have it. Then the
+leader tells everyone to apply it.
+
+Why wait? Imagine the leader reaches one follower and then both are cut off.
+That entry exists on two servers out of five. It was never promised to anyone,
+so the rest of the cluster can safely move on without it.
+
+## Catching up after being away
+
+A follower comes back after a while. Its log ends at entry 3. The leader is
+about to send entry 6.
+
+Appending it would leave a hole. So with every new entry, the leader also says
+which entry came before it. The follower doesn't have that one, and says no.
+
+The leader steps back one entry and tries again. It keeps going until they reach
+an entry they both have, then sends everything after it.
+
+## It isn't only for databases
+
+Raft doesn't care what the entries mean. Feed the same inputs, in the same
+order, to any state machine and every copy ends in the same state.
+
+That is why the same algorithm sits under key-value stores, configuration
+services and distributed SQL databases. CockroachDB and YugabyteDB run many
+small Raft groups side by side.
+
+Sources: Diego Ongaro and John Ousterhout's paper,
 ["In Search of an Understandable Consensus Algorithm"](/assets/pdf/raft/raft.pdf)
-(also mirrored at [raft.github.io](https://raft.github.io/raft.pdf)), and the
-interactive visualization at
-[thesecretlivesofdata.com/raft](https://thesecretlivesofdata.com/raft/), which
-is worth clicking through even after reading the paper.
+(also at [raft.github.io](https://raft.github.io/raft.pdf)), and the interactive
+visualization at
+[thesecretlivesofdata.com/raft](https://thesecretlivesofdata.com/raft/). Click
+through it even after reading the paper.

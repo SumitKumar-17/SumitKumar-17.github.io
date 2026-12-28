@@ -2,14 +2,20 @@
 title: Deploying a Next.js/React/Express App on EC2
 date: 2025-10-15
 topic: Technology
-lead:
-  A comprehensive guide for deploying on an Ubuntu EC2 instance using Nginx and
-  PM2.
+lead: >-
+  Take a Next.js, React or Express app from your laptop to a public HTTPS
+  address on an Ubuntu EC2 instance, using Nginx and PM2.
 ---
 
-This script is written for an Ubuntu EC2 instance.
+Your app runs on your laptop. You want it on the internet, with a real domain
+and HTTPS.
 
-**1. System update and Nginx install:**
+This guide does that on an Ubuntu EC2 instance. Two tools do most of the work:
+
+- **PM2** keeps your app running and restarts it if it crashes.
+- **Nginx** takes requests on port 80 and passes them to your app.
+
+## 1. Update the server and install Nginx
 
 ```sh
 sudo apt-get update
@@ -17,7 +23,10 @@ sudo apt-get upgrade
 sudo apt-get install nginx
 ```
 
-**2. Install Node.js via NVM, generate an SSH key, and clone the project:**
+## 2. Install Node and get your code
+
+Install Node with NVM, then create an SSH key so the server can read your
+repository.
 
 ```sh
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.3/install.sh | bash
@@ -31,17 +40,20 @@ ssh-add ~/.ssh/id_rsa
 cat ~/.ssh/id_rsa.pub
 ```
 
-Add the printed public key to your GitHub account settings, then:
+The last command prints your public key. Add it in your GitHub account settings,
+then clone and build.
 
 ```sh
-git clone <repo-url> ~
+git clone <repo-url>
 cd <project-folder-name>
 npm i
 npm run build
 ```
 
-**3. Configure Nginx as a reverse proxy** (replace `{folder_name}` with your
-project's name):
+## 3. Point Nginx at your app
+
+Save this as `/etc/nginx/sites-available/{folder_name}`, replacing
+`{folder_name}` with your project's name.
 
 ```nginx
 server {
@@ -59,23 +71,25 @@ server {
 }
 ```
 
+Enable the site, check the file for mistakes, and restart Nginx.
+
 ```sh
 sudo ln -s /etc/nginx/sites-available/{folder_name} /etc/nginx/sites-enabled
 sudo nginx -t
 sudo service nginx restart
 ```
 
-**4. Process management with PM2:**
+## 4. Keep the app running with PM2
 
 ```sh
 npm i -g pm2
 pm2 start npm --name "my-app" -- start
 ```
 
-Make sure your domain's DNS (e.g. AWS Route 53) points to the instance's public
-IPv4 address before this step.
+## 5. Turn on HTTPS
 
-**5. HTTPS with Certbot:**
+First point your domain's DNS (in AWS Route 53, for example) at the instance's
+public IPv4 address. Certbot needs that to prove you own the domain.
 
 ```sh
 sudo apt update
@@ -83,7 +97,7 @@ sudo apt install certbot python3-certbot-nginx -y
 sudo certbot --nginx -d your_domain_name
 ```
 
-**PM2 commands for other frameworks:**
+## Start commands for other apps
 
 | Framework         | PM2 command                                           |
 | ----------------- | ----------------------------------------------------- |
@@ -92,7 +106,12 @@ sudo certbot --nginx -d your_domain_name
 | Create React App  | `pm2 start "serve -s build -l 3000" --name react-app` |
 | Express.js server | `pm2 start server.js --name "express-api"`            |
 
-**Redeploying after code changes:**
+The Create React App command also needs `serve`, which you can install with
+`npm i -g serve`.
+
+## Deploying a change
+
+Pull, build, restart. If something looks wrong, read the logs.
 
 ```bash
 cd <project-folder-name>
@@ -106,7 +125,9 @@ pm2 list
 pm2 logs <app_name_or_id>   # if something looks wrong
 ```
 
-**Static PHP site**, for reference:
+## A static PHP site
+
+For reference, the Nginx file looks like this instead.
 
 ```nginx
 server {

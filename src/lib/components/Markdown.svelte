@@ -22,6 +22,7 @@
   import "highlight.js/styles/github.css";
 
   import Lightbox from "$lib/components/Lightbox.svelte";
+  import { slugify } from "$lib/slug";
 
   const escapeHtml = (text: string) =>
     text
@@ -66,6 +67,10 @@
   // non-enumerable, so a class-based renderer here would silently no-op.
   marked.use({
     renderer: {
+      heading({ tokens, depth }: Tokens.Heading) {
+        const html = this.parser.parseInline(tokens);
+        return `<h${depth} id="${slugify(html)}">${html}</h${depth}>`;
+      },
       link({ href, title, text }: Tokens.Link) {
         let out = `<a rel="external" href="${encodeURI(href)}" class="link"`;
         if (title) {
@@ -156,6 +161,10 @@
 
   .md-output :global(code) {
     @apply text-[95%];
+  }
+
+  .md-output :global([id]) {
+    @apply scroll-mt-6;
   }
 
   .md-output :global(h1),
