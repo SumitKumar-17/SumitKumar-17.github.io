@@ -85,7 +85,7 @@
           language && hljs.getLanguage(language)
             ? { value: hljs.highlight(text, { language }).value, language }
             : hljs.highlightAuto(text);
-        return `<div class="code-block"><button type="button" class="copy-btn" aria-label="Copy code">Copy</button><pre><code class="hljs language-${
+        return `<div class="code-block" data-lang="${language || ""}"><button type="button" class="copy-btn" aria-label="Copy code">Copy</button><pre><code class="hljs language-${
           resolved ?? "plaintext"
         }">${value}</code></pre></div>`;
       },
