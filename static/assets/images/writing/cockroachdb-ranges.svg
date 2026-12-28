@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" font-family="ui-monospace, Menlo, Consolas, monospace">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#737373" /></marker></defs>
+  <rect width="880" height="420" fill="#ffffff" />
+  <text x="30" y="34" font-size="16" fill="#171717" text-anchor="start" font-weight="700">One sorted list of keys, cut into Ranges</text>
+  <rect x="30" y="52" width="270" height="60" rx="6" stroke="#ea580c" stroke-width="1.5" fill="#fff7ed" />
+  <text x="165" y="77" font-size="14" fill="#171717" text-anchor="middle">Range 1</text>
+  <text x="165" y="97" font-size="14" fill="#737373" text-anchor="middle">ids 1 to 60,000</text>
+  <rect x="305" y="52" width="270" height="60" rx="6" stroke="#ea580c" stroke-width="1.5" fill="#fff7ed" />
+  <text x="440" y="77" font-size="14" fill="#171717" text-anchor="middle">Range 2</text>
+  <text x="440" y="97" font-size="14" fill="#737373" text-anchor="middle">ids 60,001 to 120,000</text>
+  <rect x="580" y="52" width="270" height="60" rx="6" stroke="#ea580c" stroke-width="1.5" fill="#fff7ed" />
+  <text x="715" y="77" font-size="14" fill="#171717" text-anchor="middle">Range 3</text>
+  <text x="715" y="97" font-size="14" fill="#737373" text-anchor="middle">the email index</text>
+  <text x="30" y="160" font-size="16" fill="#171717" text-anchor="start" font-weight="700">Each Range has three replicas, on different nodes</text>
+  <rect x="30" y="178" width="199" height="182" rx="6" stroke="#d4d4d4" stroke-width="1.5" fill="#ffffff" />
+  <text x="129.5" y="202" font-size="14" fill="#737373" text-anchor="middle">node 1</text>
+  <rect x="42" y="214" width="175" height="40" rx="6" stroke="#ea580c" stroke-width="1.5" fill="#fff7ed" />
+  <text x="129.5" y="239" font-size="14" fill="#171717" text-anchor="middle">R1 leaseholder</text>
+  <rect x="42" y="261" width="175" height="40" rx="6" stroke="#d4d4d4" stroke-width="1.5" fill="#fafafa" />
+  <text x="129.5" y="286" font-size="14" fill="#171717" text-anchor="middle">R2 replica</text>
+  <rect x="237" y="178" width="199" height="182" rx="6" stroke="#d4d4d4" stroke-width="1.5" fill="#ffffff" />
+  <text x="336.5" y="202" font-size="14" fill="#737373" text-anchor="middle">node 2</text>
+  <rect x="249" y="214" width="175" height="40" rx="6" stroke="#d4d4d4" stroke-width="1.5" fill="#fafafa" />
+  <text x="336.5" y="239" font-size="14" fill="#171717" text-anchor="middle">R1 replica</text>
+  <rect x="249" y="261" width="175" height="40" rx="6" stroke="#ea580c" stroke-width="1.5" fill="#fff7ed" />
+  <text x="336.5" y="286" font-size="14" fill="#171717" text-anchor="middle">R2 leaseholder</text>
+  <rect x="249" y="308" width="175" height="40" rx="6" stroke="#d4d4d4" stroke-width="1.5" fill="#fafafa" />
+  <text x="336.5" y="333" font-size="14" fill="#171717" text-anchor="middle">R3 replica</text>
+  <rect x="444" y="178" width="199" height="182" rx="6" stroke="#d4d4d4" stroke-width="1.5" fill="#ffffff" />
+  <text x="543.5" y="202" font-size="14" fill="#737373" text-anchor="middle">node 3</text>
+  <rect x="456" y="214" width="175" height="40" rx="6" stroke="#d4d4d4" stroke-width="1.5" fill="#fafafa" />
+  <text x="543.5" y="239" font-size="14" fill="#171717" text-anchor="middle">R1 replica</text>
+  <rect x="456" y="261" width="175" height="40" rx="6" stroke="#ea580c" stroke-width="1.5" fill="#fff7ed" />
+  <text x="543.5" y="286" font-size="14" fill="#171717" text-anchor="middle">R3 leaseholder</text>
+  <rect x="651" y="178" width="199" height="182" rx="6" stroke="#d4d4d4" stroke-width="1.5" fill="#ffffff" />
+  <text x="750.5" y="202" font-size="14" fill="#737373" text-anchor="middle">node 4</text>
+  <rect x="663" y="214" width="175" height="40" rx="6" stroke="#d4d4d4" stroke-width="1.5" fill="#fafafa" />
+  <text x="750.5" y="239" font-size="14" fill="#171717" text-anchor="middle">R2 replica</text>
+  <rect x="663" y="261" width="175" height="40" rx="6" stroke="#d4d4d4" stroke-width="1.5" fill="#fafafa" />
+  <text x="750.5" y="286" font-size="14" fill="#171717" text-anchor="middle">R3 replica</text>
+  <text x="30" y="394" font-size="14" fill="#737373" text-anchor="start">Orange: serves reads and proposes writes. Any one node can fail and every Range keeps 2 of 3.</text>
+</svg>

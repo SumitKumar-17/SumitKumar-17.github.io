@@ -3,15 +3,23 @@ title: "Stale Grounding: The Cache-Invalidation Problem in RAG"
 date: 2026-09-26
 topic: AI
 lead: >-
-  Your vector index is a cache, and nobody is invalidating it. A support bot, a
-  wrong refund policy, and how to fix it.
+  Your vector index is a cache, and nobody invalidated it. How a support bot
+  kept quoting an old refund policy, and what it took to make the index notice
+  change.
 ---
 
 ![Rows of server racks lit in blue, representing a data center hosting a vector index](https://images.unsplash.com/photo-1695668548342-c0c1ad479aee?w=1600&q=80&auto=format&fit=crop)
 _Photo by [Kevin Ache](https://unsplash.com/@kevinache) on
 [Unsplash](https://unsplash.com/photos/a-rack-of-servers-in-a-server-room-2JJ3wBHu4_0)_
 
-On a Tuesday afternoon a support agent sent me a screenshot of our docs bot.
+A support agent pinged me on a Tuesday afternoon with a screenshot of our
+internal docs bot telling a customer they had 30 days to request a refund.
+Finance had changed the policy to 14 days three weeks earlier. The change was
+live everywhere else that mattered: the public help center, the terms page, the
+billing team's own dashboard. The one place it hadn't reached was the index our
+support bot read from.
+
+What struck me about the screenshot was how confident it was:
 
 > **Customer:** how many days do I have to request a refund after purchase?
 >
@@ -19,59 +27,47 @@ On a Tuesday afternoon a support agent sent me a screenshot of our docs bot.
 > refund. Just reach out to support with your order number and we'll take care
 > of it right away!
 
-Friendly, neat, and wrong. Finance had changed the window to 14 days three weeks
-earlier. The help center, the terms page and the billing dashboard all said 14.
-Only the bot still said 30.
+The answer was cheerful, correctly formatted, grounded in a real chunk of what
+used to be our refund policy, and wrong. It wasn't a hallucination, because the
+model hadn't made anything up. It had faithfully reported a fact that stopped
+being true twenty-one days earlier.
 
-The model hadn't made anything up. It had found our old refund policy and
-repeated it faithfully.
+Nobody had touched the retrieval pipeline or the embeddings, and that turned out
+to be the problem. The pipeline was working as designed, and nothing in the
+design gave it a way to know that a document had changed.
 
-_(I've swapped the company, the product and the exact numbers. The mechanism and
-the mistake are real, and I've seen a version of it in more than one place.)_
+_(I've swapped the company, the product, and the exact numbers in this post. The
+mechanism and the mistake are both real, and I've watched some version of this
+happen at more than one place, which is why I think it's worth writing down.)_
 
-## How the pipeline worked
+This post follows that one refund policy through the system. We'll look at why
+the old pipeline missed the change, then rebuild it so that an edit reaches the
+index quickly, retrieval knows how far behind it might be, and a test fails when
+either stops being true. Along the way the same problem turns up in two places
+that are easy to overlook: the embedding model, and a second cache sitting above
+the first.
 
-Like most retrieval (RAG) setups, we cut documents into chunks, turned each
-chunk into a vector with an embedding model, and stored the vectors. A question
-gets the closest chunks, and the model answers from them.
+## The index is a cache
 
-To keep it fresh, a job ran every night. It pulled every document, chunked it,
-embedded everything again and swapped in the new collection.
+Every RAG writeup I'd read up to that point was about chunking strategy,
+embedding model choice, rerankers, or hybrid search. All of that is useful, and
+none of it would have caught this bug. Those techniques improve the _quality_ of
+retrieval, meaning whether you find the right chunk. We had found the right
+chunk. It was the refund policy, and it was out of date.
 
-A full rebuild felt safe. It had two problems.
+What finally made it click for me was to stop thinking of the vector index as a
+second copy of the knowledge base. It is a **cache**. More exactly, it is a
+read-optimized, precomputed, denormalized derivative of whatever your actual
+source of truth is: a CMS, a docs repo, a database of policies, a Confluence
+space. And like every cache, it goes stale the moment the source changes and
+nobody tells it.
 
-- **It was blind.** It didn't know what had changed, so it embedded three
-  thousand chunks to catch the two that mattered.
-- **It was slow.** A policy published at 9am stayed invisible until the next
-  night, and longer if the run failed. Ours had failed twice in the month before
-  the refund incident.
-
-## How bad was it?
-
-To find out, I joined the CMS revision history to the support ticket log.
-
-```sql
-select t.ticket_id, t.created_at, t.transcript_excerpt
-from support_tickets t
-join cms_revisions r
-  on r.doc_id = 'refund-policy'
-  and t.created_at between r.published_at and r.superseded_at
-where t.transcript_excerpt ilike '%30 day%'
-  and r.published_at < now() - interval '1 day'  -- revision already superseded when the ticket was created
-order by t.created_at;
-```
-
-It returned 47 tickets over three weeks. A person had caught most of them and
-given the right answer. Eleven had gone out with "30 days" in the resolution
-note.
-
-## A vector index is a cache
-
-Here is what finally made it click. A vector index isn't a second copy of your
-knowledge base. It is a **cache**: precomputed from a source, and stale as soon
-as the source changes.
-
-Caches are an old problem with known answers. Set them next to what we did:
+Distributed systems have dealt with this for forty years, and there is a whole
+vocabulary for it: TTLs, write-through and write-behind, cache coherence
+protocols, the old joke about the two hard problems in computer science. The RAG
+tooling I had been reading about had adopted the caching half and said very
+little about invalidation. When I put the classic strategies next to our
+pipeline, the mapping was direct:
 
 | Classic cache strategy            | What it means for a vector index                                                  | What we were actually doing                                          |
 | --------------------------------- | --------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
@@ -80,24 +76,99 @@ Caches are an old problem with known answers. Set them next to what we did:
 | Write-behind / async invalidation | Source write queues an event; index catches up asynchronously, with a bounded lag | This is the one we ended up building                                 |
 | Cache coherence / versioning      | Every entry carries a version so a reader can detect it's behind the writer       | Missing: chunks had no version, generation, or timestamp of any kind |
 
-We had none of the four.
+Seen this way, the gap was obvious, because we had none of the four. We didn't
+have the cheap one (TTL) or the correct but expensive one (write-through). We
+didn't even have a version number that would have let something downstream
+notice it was behind.
 
-It is also worse than an ordinary stale cache. A stale web page often looks
-stale. A language model doesn't know a chunk is old, so it writes it up with the
-same confidence as one indexed ten minutes ago.
+### Why stale is harder to see in RAG
 
-So the job wasn't better retrieval. It was building the invalidation that was
-missing.
+A stale entry in a normal cache is often visible. You get a 404, an old
+timestamp, or a page that clearly hasn't refreshed, and somebody reports it.
+
+When a RAG pipeline retrieves a stale chunk, the model has no signal that the
+chunk is old. It takes the outdated policy text and writes a warm,
+well-formatted answer around it, in the same tone it would use for a chunk
+indexed ten minutes ago. Whatever hint of age the original document carried is
+gone by the time the customer reads it. The dangerous part is that an outdated
+answer and a current one look exactly alike.
+
+Once I saw it that way, the job was no longer to improve retrieval. It was to
+build the invalidation half of a cache we already had. To do that, we first need
+to look at how the existing pipeline let the refund policy slip through.
+
+## Why the nightly rebuild wasn't enough
+
+Our original pipeline looked like the diagram in almost every RAG tutorial. A
+cron job ran every night, pulled the current state of every document from the
+CMS, chunked it, embedded everything again, and swapped the collection in the
+vector store. It felt safe, because a full rebuild has no partial-update bugs
+and leaves nothing to reconcile.
+
+Two things were wrong with it, and they pulled in opposite directions:
+
+- **It was blind.** The job had no idea which documents had changed since the
+  previous night, so it embedded three thousand chunks to catch the two that
+  mattered.
+- **It was still slow.** Even after all that unnecessary work, the freshest a
+  fact could ever be was "as of last midnight". A policy published at 9am was
+  invisible to the bot until the next night's run. At worst that is just under
+  24 hours of silently wrong answers, and only if the run doesn't fail or get
+  skipped. Ours did, twice, in the month before the refund incident.
+
+The obvious response to the second problem is to run the job more often, but
+that makes the first one worse. You shrink the blind window without closing it,
+and you spend more of your embedding budget on text that never changed.
+
+### Measuring the damage
+
+To find out how bad it was, I had to join two systems that had never talked to
+each other: the CMS's revision history and the support platform's ticket log.
+The timestamps connect them. For each ticket, find the revision of the refund
+policy that was in force when the ticket was created, and look for transcripts
+that mention the old number.
+
+```sql
+select t.ticket_id, t.created_at, t.transcript_excerpt
+from support_tickets t
+join cms_revisions r
+  on r.doc_id = 'refund-policy'
+  and t.created_at between r.published_at and r.superseded_at
+where t.transcript_excerpt ilike '%30 day%'
+  and r.published_at < now() - interval '1 day'  -- skip a revision published in the last day
+order by t.created_at;
+```
+
+Here `r` is the revision that was live at the time, so a ticket quoting "30 day"
+while the 14-day revision was in force is a mismatch. If you adapt this, check
+how your CMS stores the _current_ revision. If its `superseded_at` is null, the
+`between` never matches and the most important rows disappear, so give it a
+far-future value first. A text match also only finds candidates. A customer can
+type "30 days" too, so somebody has to read the results.
+
+The query returned 47 tickets over the three-week window. Support had already
+resolved most of them by hand by the time we ran it, because a human had caught
+the discrepancy and quietly given the customer the right answer. But 11 had gone
+out with the 30-day figure standing, unflagged, in the resolution note. Those
+eleven customers were told the wrong policy by a system they had no reason to
+distrust.
+
+This is the version of our architecture I would draw on a whiteboard now, with
+both halves:
 
 ![Architecture diagram comparing a blind nightly full-reindex pipeline (before) against an event-driven, content-hashed, freshness-aware pipeline (after)](/assets/images/writing/architecture-before-after.svg)
 
-Running the nightly job more often would only shrink the gap, and pay to embed
-unchanged text each time. The source has to say what changed, and the index has
-to know how old its contents are.
+The bottom row needs two new conversations. The source has to be able to tell
+the index what changed, and the index has to be able to tell retrieval how old
+its contents are. We'll build them in that order, starting with the smallest
+useful piece: knowing whether a chunk changed at all.
 
-## Fix 1: only embed what changed
+## Find the chunks that changed
 
-Store a hash of each chunk's text. A new hash means the text changed.
+The core primitive is simple. Store a hash of each chunk's text next to its
+vector. When the document comes in again, hash the new chunks and compare. If
+the hash is the same, the text is the same, and the vector you already have is
+still good.
 
 ```python
 import hashlib
@@ -123,12 +194,56 @@ def diff_chunks(source_chunks: list[dict], indexed_chunks: dict[str, str]) -> di
     return {"to_embed": to_embed, "to_tombstone": to_tombstone}
 ```
 
-On a typical day two or three documents change out of a few hundred. We went
-from embedding about 3,000 chunks a night to about 6.
+The function returns two lists because there are two ways to be stale. A chunk
+whose text changed needs a new vector. A chunk that no longer exists in the
+source needs to go away, and nothing in the new version of the document will
+mention it, so you only find it by looking for IDs that are in the index and
+missing from the source.
 
-## Fix 2: listen for changes
+Suppose the refund policy has three chunks, and the edit changes one sentence
+and removes another:
 
-The CMS already sent an event on every publish. We weren't listening.
+```python
+before = {
+    "refund-policy#0": "Refunds are available on all paid plans.",
+    "refund-policy#1": "Customers have 30 days to request a refund.",
+    "refund-policy#2": "Refunds over $500 need manager approval.",
+}
+after = {
+    "refund-policy#0": "Refunds are available on all paid plans.",
+    "refund-policy#1": "Customers have 14 days to request a refund.",
+}
+indexed = {cid: content_hash(text) for cid, text in before.items()}
+source = [{"chunk_id": cid, "text": text} for cid, text in after.items()]
+
+diff = diff_chunks(source, indexed)
+print("embed:    ", [c["chunk_id"] for c in diff["to_embed"]])
+print("tombstone:", diff["to_tombstone"])
+```
+
+```
+embed:     ['refund-policy#1']
+tombstone: ['refund-policy#2']
+```
+
+The first chunk appears in neither list, and that is where the savings come
+from. On a typical day, two or three documents change out of a few hundred. We
+went from embedding the whole corpus every night to embedding a handful of
+chunks when they actually moved.
+
+> Note: this depends on chunk IDs staying put. If the ID is just a position, as
+> it is in this small example, then inserting a paragraph at the top shifts
+> every later chunk by one and they all look changed. The result is still
+> correct, but you pay to embed the whole document. IDs based on something more
+> stable, such as the section heading, keep the diff small.
+
+Now we can tell what changed inside a document. We still need to know when to
+look.
+
+## Let the source announce the change
+
+The second half is a webhook in place of a clock. Our CMS already fired an event
+on every publish, and we weren't listening to it.
 
 ```python
 from fastapi import FastAPI
@@ -158,15 +273,59 @@ async def on_publish(event: dict):
         tombstone_vector(chunk_id)  # soft-delete: filtered at query time, hard-deleted async
 ```
 
-Look at the tombstone step. Many vector databases delete in batches, so a
-removed document can linger. A "tombstoned" flag, filtered at query time, hides
-it at once. The real delete can happen later.
+When finance publishes the 14-day policy, the CMS calls this endpoint with the
+document's ID, its revision, and the time of the edit. We fetch that one
+document, diff it against what the index holds for it, embed what changed, and
+mark what disappeared. In the table from earlier, this is the write-behind row:
+the source and the index are still updated separately, but the delay between
+them is now the time it takes to process an event.
 
-Each chunk also carries `source_updated_at`, `indexed_at` and `generation`.
-Without them you can't ask how old a chunk is. With them, staleness is a number
-you can alert on.
+### Deletes need a tombstone
 
-## Fix 3: check the age when you retrieve
+The last two lines matter more than they appear to. Many vector databases batch
+physical deletes for performance, because an approximate nearest neighbour index
+doesn't want to reorganize itself on every removal. If a document is withdrawn
+and you rely on the physical delete to keep it out of retrieval, you can end up
+serving a _deleted_ answer for longer than a merely outdated one.
+
+A **tombstone** closes that gap. It is a flag on the chunk that says "treat this
+as gone", checked as a metadata filter at query time. The chunk stops appearing
+as soon as the flag is set, and the physical cleanup can happen on its own
+schedule without anyone's correctness depending on when it runs.
+
+### Every chunk carries its history
+
+The other easy piece to skip is the metadata. `source_updated_at` says when the
+document was edited, `indexed_at` says when we processed that edit, and
+`generation` says which revision the chunk came from. Without them, a chunk in
+the vector store is just text and numbers, and there is no way to ask how old
+the thing you're about to hand the model is. With them, staleness becomes a
+number you can query and alert on.
+
+### When the event itself goes wrong
+
+A webhook is a message over a network, so it can be late, repeated, out of
+order, or lost. The hash diff already makes repeats harmless, because a second
+delivery of the same revision finds nothing to do. The other cases need some
+care:
+
+- **Out of order.** If revisions 7 and 8 are processed at the same time, a slow
+  worker on 7 can overwrite the result of 8. The `generation` field gives you
+  something to check: refuse a write whose generation is lower than the one
+  already stored.
+- **Lost.** If the event never arrives, nothing else in this design will notice.
+  A periodic sweep that runs the same `diff_chunks` over every document catches
+  it. It resembles the old nightly job, but it only hashes unchanged text and
+  doesn't embed it, so it is cheap.
+
+Cache designs often combine these two mechanisms: events for speed, and a slower
+full comparison as a safety net. Even with both, there will be moments when the
+index is behind, so the reading side has to be prepared for that.
+
+## Make retrieval check the age
+
+If the metadata is only stored, it will help with the investigation after the
+next incident and do nothing to prevent it. Retrieval has to use it.
 
 ```python
 def retrieve(query: str, top_k: int = 8, max_staleness_hours: float | None = None):
@@ -186,8 +345,21 @@ def retrieve(query: str, top_k: int = 8, max_staleness_hours: float | None = Non
     return scored[:top_k]
 ```
 
-How old is too old depends on the document. A two week lag on the refund policy
-is a problem. On the company's founding story it doesn't matter.
+Three things are happening here. The search asks for twice as many results as it
+needs, because some may be thrown away. Anything beyond the budget is dropped
+completely. What survives gets a small penalty for age, so that between two
+similar matches the newer one tends to win. The penalty grows for the first 25
+hours and then stops at 0.05, which keeps an old but clearly better match from
+being buried.
+
+### Freshness budgets belong to the document type
+
+The `max_staleness_hours` value shouldn't be one constant for a company's whole
+knowledge base. A refund policy with a two-week lag is a liability. The
+company's founding story with a two-week lag is fine, because nothing about it
+changed and nothing is going to. The **freshness budget** should live next to
+the document type. After we'd been burned enough times to take it seriously,
+ours looked roughly like this:
 
 | Document type                    | Freshness budget | Reasoning                                                                           |
 | -------------------------------- | ---------------- | ----------------------------------------------------------------------------------- |
@@ -197,18 +369,54 @@ is a problem. On the company's founding story it doesn't matter.
 | Internal runbooks                | 24 hours         | Read by engineers who can sanity-check against the source if something looks off    |
 | Company history / marketing copy | 30 days          | Effectively static; a generous budget mostly guards against silent pipeline failure |
 
-If every match is too old, the bot says "I don't have current information on
-this". That is far better than a confident old answer.
+The other change worth calling out is what happens when a chunk is dropped for
+exceeding its budget and nothing better exists. The system says so, with "I
+don't have current information on this", and doesn't quietly answer from what it
+has. A customer who gets that reply can ask a person. A customer who gets a
+confident wrong number has no reason to.
 
-## The change you don't see coming
+### Old is not the same as stale
 
-Documents aren't the only thing that changes. So does the embedding model.
+There is a subtlety in that function to settle before you use a budget as tight
+as 15 minutes. It measures the time since the source was last edited, and a
+refund policy that was edited two years ago and indexed correctly is old without
+being stale. With a strict 15-minute cutoff on that number, a perfectly good
+policy would be dropped a quarter of an hour after it was published.
 
-Upgrade it, and every stored vector was made by a different function from the
-one now embedding your questions. Nothing errors. You still get similarity
-scores. They just mean less, across every answer.
+![Two timelines: in the first a document was edited long ago and indexed minutes later, so its text is old but correct; in the second an edit from yesterday never reached the index, so the bot serves the wrong text](/assets/images/writing/stale-grounding-rag-cache-invalidation-age-vs-lag.svg)
 
-So we made the model version part of the cache key.
+What the budget should limit is how long the index may have been out of step
+with the source. One way to express that is an extra timestamp, say
+`verified_at`, that is refreshed whenever the webhook or the sweep confirms the
+chunk's hash still matches the source, even if nothing needed embedding.
+"Verified within the last 15 minutes" is a promise you can enforce, as long as
+the sweep for that document type runs more often than its budget. The age of the
+text is still useful for the mild ranking penalty, where being approximately
+right is enough.
+
+So far we have assumed that the documents are the only thing that can change.
+They aren't.
+
+## When the embedding model changes
+
+There's a second invalidation trigger that is easy to miss entirely, and it is
+the embedding model itself.
+
+Swap `text-embedding-3-small` for a newer model, or even bump a version within
+the same family, and every vector already in your index was computed by a
+function that no longer matches the one embedding your queries. The source
+documents haven't changed, so every content hash still matches and the diff
+reports nothing to do. The whole cache is stale at once anyway.
+
+Nothing fails loudly, either. If the two models produce vectors of different
+lengths, you're lucky, because the database will probably reject the query. If
+the lengths match, the cosine similarity between an old-model chunk and a
+new-model query is still a number, and it looks like a normal score. It just
+means less than it used to, across every result, with no single answer bad
+enough to generate a support ticket and get investigated.
+
+We handle this by treating the embedding model's identifier as part of the cache
+key:
 
 ```python
 EMBEDDING_MODEL_VERSION = "text-embedding-3-small@2024-06"
@@ -226,19 +434,39 @@ def retrieve(query, **kwargs):
     ...
 ```
 
-Now an upgrade is a planned, full re-embed, like a schema migration.
+With the filter in place, vectors from different models can never be compared.
+It also makes the cost of an upgrade plain: change the constant, and until you
+re-embed, the search returns nothing at all. So a model upgrade becomes a
+deliberate, visible, full-corpus re-embed, much like a schema change in a normal
+database. You can write the new vectors alongside the old ones, and switch the
+query side over once they are all there. That is more work than editing one line
+of config, but the alternative is a silent staleness that nobody scheduled and
+that never clears up on its own.
 
 ## The cache above the cache
 
-A few months later we added an answer cache in front of the model: if a new
-question is close enough to an old one, return the saved answer.
+Once I'd fixed the index, I went looking for whoever else had hit this, mostly
+to check that I hadn't missed an obvious existing solution. Most of what I found
+treats the vector index as the only cache in the system. That was true for us at
+the time.
 
-It goes stale too, and it is harder to fix. The index is keyed by document, so I
-know which rows a policy change touches. The answer cache is keyed by how
-similar questions are. Nothing says which documents an answer came from.
+It stopped being true a few months later, when we put a semantic answer cache in
+front of the LLM call to cut the cost of repeated questions. It stores each
+generated answer, keyed by similarity to past queries, and skips the model
+entirely when a near-duplicate question comes in.
 
-So we record it. Each cached answer lists the chunks, and their hashes, that
-produced it. When a chunk changes, every answer depending on it is dropped.
+That cache has the same staleness problem in a harder form. The vector index is
+keyed by `doc_id` and `chunk_id`, so when the refund policy changes I know
+exactly which rows to touch. The answer cache is keyed by _query similarity_. It
+has no `doc_id` to tombstone by, because a cached answer isn't "about" a
+document. It is a piece of generated text that was produced from some set of
+chunks at some point in the past, and nothing about the entry points back to
+them unless you deliberately record it.
+
+So we record it. For each cached answer, we store which chunk IDs, and which
+content hashes of those chunks, went into generating it. When a chunk's hash
+changes, we invalidate its index entry and also every cached answer whose
+dependency list includes it.
 
 ```python
 def cache_answer(query: str, answer: str, retrieved_chunks: list[dict]):
@@ -255,15 +483,44 @@ def invalidate_dependent_answers(chunk_id: str, new_hash: str):
             answer_cache.delete(entry.key)
 ```
 
-I don't think this is widely solved. The closest thing I found was research on
-reusing answers consistently with their dependencies.
+![A changed refund policy chunk invalidates its entry in the vector index and then the two cached answers that were built from it, while an answer built from a different document is kept](/assets/images/writing/stale-grounding-rag-cache-invalidation-two-caches.svg)
 
-## Test that changes arrive
+When the 30-day chunk becomes the 14-day chunk, the answer to "what is the
+refund window?" is dropped, and so is every differently worded version of the
+question that used the same chunk. An answer about changing a credit card stays,
+because it never depended on the policy.
 
-Our tests asked whether retrieval was relevant and answers were faithful, on a
-fixed set of documents. This bug only appears when the documents change.
+### What the dependency list can't see
 
-So the test changes one and times how long the system takes to notice.
+Two gaps remain even with this in place. The first is a race: an answer can be
+generated from the old chunk, and saved just after the invalidation for that
+chunk has run. Comparing the recorded hashes against the index at the moment you
+save the answer, or when you read it, narrows that window.
+
+The second is that a dependency list only names chunks that were used. If the
+bot once answered "I don't have information on this" and somebody then publishes
+a document that covers it, no recorded dependency changes and the old non-answer
+survives. An ordinary TTL on cached answers is a reasonable backstop for both,
+because it puts a limit on how long any mistake can live.
+
+I don't think this is a widely solved problem yet, at least not in anything I
+found written up for a general audience. The closest thing I came across was a
+research paper on dependency-consistent answer reuse for RAG serving, which at
+least confirms that it's a real, named failure mode and not something specific
+to how we'd built things. We ended up with two layers of cache, two different
+keys, and two invalidation strategies, and neither covers the other
+automatically. If you only invalidate the index, an answer cache in front of it
+will keep serving the stale answer with no idea that the chunks underneath have
+moved.
+
+## Test that a change arrives
+
+With this many moving parts, you need a test that fails when any of them stops
+working. Every RAG eval set I'd used before measured the same thing: given a
+fixed corpus, is the retrieved chunk relevant, and is the answer faithful to it?
+The bot in the screenshot would have passed both. This bug only shows up when
+the corpus _changes_ and the pipeline doesn't keep up, so the test has to change
+the source and measure how long the system takes to notice.
 
 ```python
 def test_freshness_propagation():
@@ -284,35 +541,76 @@ def test_freshness_propagation():
     raise AssertionError(f"stale answer survived past the {FRESHNESS_SLO_SECONDS}s freshness SLO")
 ```
 
-It runs in CI when the ingestion pipeline is deployed. A second copy runs in
-production against a real, clearly labelled test document, and alerts if the
-answer doesn't change in time.
+The first half matters as much as the second. By checking that the bot says "30
+days" to begin with, the test proves that the old answer was really in the
+system, and possibly in the answer cache, before it asks whether it went away.
+The loop then allows the pipeline its agreed time, the freshness SLO, and fails
+if the old answer outlives it.
 
-## What changed
+This runs in CI on every deploy to the ingestion pipeline. The CI version
+triggers the indexing itself, so it can't tell you whether real publish events
+are arriving. For that, a separate synthetic canary runs in production: a real
+document, in a real but test-labeled corner of the CMS, is changed on a
+schedule, and an alert fires if the answer doesn't flip within the SLO window.
+It's the same idea as a synthetic transaction check for an API, aimed at a
+failure that few people monitor for.
 
-We measured the lag between a document's `updated_at` and its new vector landing
-in the index.
+## What actually changed
+
+We instrumented staleness lag as a real metric, the time between a document's
+`updated_at` and the moment its embedding lands in the index. Then we watched it
+before and after the rework, which the chart labels CDC, for change data
+capture:
 
 ![Bar chart comparing staleness lag percentiles before and after the fix: p50 drops from 21.4 hours to 0.18 hours, p95 from 68.5 to 0.9, p99 from 96.2 to 2.4, and the observed maximum from 141 hours to 6.1 hours](/assets/images/writing/staleness-lag-before-after.png)
 
-The middle case (p50) went from about a day to about ten minutes. The tail
-matters more. The old p99 was four days. The worst case seen with the new
-pipeline was just over six hours, during a webhook retry storm in an unrelated
-outage.
+The p50 moving from about a day down to roughly ten minutes was the expected
+win. The number I cared about was the tail. The old pipeline's p99 was four
+days, so one change in a hundred took at least that long to reach the bot, and
+the worst we saw was 141 hours, nearly six days. The new pipeline's worst case,
+across weeks of running it, was a little over six hours. That one came from a
+CMS webhook retry storm during an unrelated outage and wasn't its steady-state
+behavior.
 
-Embedding costs now follow how much actually changes. And in the two months
-after rollout, the ticket query found no cases, down from 11 in the three weeks
-before. I don't trust zero to last, which is why the freshness test keeps
-running.
+Median latency is what you put in a demo. Tail latency is what generates support
+tickets, and it's the number that should gate a rollout.
 
-## Still not solved
+Two smaller numbers ended up mattering more day to day than the headline chart.
+The ingestion pipeline went from encoding roughly 3,000 chunks a night to an
+average of 6, which turned embedding spend from a fixed nightly cost into
+something that scales with how much the business actually changes. And in the
+two months after rollout, the ticket query from earlier returned zero cases of a
+resolved ticket quoting a policy value that had already been superseded, down
+from the 11 we found in the three weeks before the fix. I don't trust zero to
+hold forever, which is why the freshness canary keeps running and wasn't deleted
+when the postmortem closed.
 
-- A hash catches changed text. It misses a sentence that is still true but has
-  become misleading because something near it changed.
-- A person sets each freshness budget by hand. It should probably come from how
-  often a document changes and how costly a wrong answer is.
-- Some facts shouldn't be embedded at all. If something changes every hour,
-  fetch it with a live tool call when you answer.
+## Where this is still uncomfortable
 
-If you wouldn't ship a cache without a way to invalidate it, don't ship a vector
-index without one.
+I don't think this is a solved problem, and I'd rather say what's still rough
+than pretend the pipeline above is the final answer.
+
+**A hash only sees text.** It doesn't catch the case where the surrounding
+meaning shifts without the specific sentence changing: a policy that is still
+technically true but has become misleading because something adjacent to it
+changed. I don't have a clean answer for that one. It's closer to a
+documentation-quality problem than a pipeline problem.
+
+**The budgets are set by hand.** The freshness budget per document type is a
+config value that a human picks. It should probably be informed by how often a
+document has historically changed and how costly a wrong answer in that domain
+is, but we're not there yet. For now it's a spreadsheet.
+
+**Some data shouldn't be embedded at all.** I think this is the deeper question
+underneath the rest. If a fact changes hourly, putting it in a vector index and
+then fighting to keep the index in sync is a lot of effort for a poor result.
+That data belongs behind a live tool call at generation time. Working out where
+that line sits for a given system is, I think, a more interesting design
+decision than anything about chunk size, and it gets almost none of the
+attention chunk size does.
+
+The lesson I took from the refund policy is a plain one. If you wouldn't ship a
+cache without an invalidation strategy, don't ship a vector index without one
+either. Know what tells it that the source changed, know how far behind it is
+allowed to be, and have a test that changes something and waits to see whether
+the answer follows.

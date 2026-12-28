@@ -115,8 +115,31 @@
     @apply text-neutral-500 border-b border-neutral-200;
   }
 
-  .post :global(.md-output p > code),
-  .post :global(.md-output li > code) {
-    @apply rounded bg-neutral-100 px-1.5 py-0.5 text-[0.88em];
+  .post :global(.md-output p code),
+  .post :global(.md-output li code),
+  .post :global(.md-output td code) {
+    @apply rounded bg-orange-50 px-1.5 py-0.5 text-[0.88em] text-orange-800;
+  }
+
+  .post :global(.md-output a.link) {
+    @apply text-blue-700 decoration-blue-300;
+    @apply hover:text-blue-900 hover:decoration-blue-900;
+  }
+
+  /* Key terms get a marker stroke. */
+  .post :global(.md-output strong) {
+    @apply text-black font-semibold;
+    background: linear-gradient(transparent 62%, #fde68a 62%);
+  }
+
+  .post :global(.md-output blockquote) {
+    @apply rounded-r-md border-l-4 border-orange-400 bg-orange-50 py-3 pr-4;
+    @apply not-italic text-neutral-800;
+  }
+
+  /* Long lines wrap rather than showing a bar under each block. */
+  .post :global(.md-output pre code) {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
 </style>

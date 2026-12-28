@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 470" font-family="ui-monospace, Menlo, Consolas, monospace">
+  <defs>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#737373" />
+    </marker>
+  </defs>
+  <rect width="880" height="470" fill="#ffffff" />
+  <text x="30" y="34" font-size="14" fill="#737373">Orange: the part of Postgres each setting sabotages</text>
+
+  <rect x="30" y="60" width="120" height="70" rx="6" fill="#fafafa" stroke="#d4d4d4" stroke-width="1.5" />
+  <text x="90" y="100" font-size="15" fill="#171717" text-anchor="middle">Query</text>
+
+  <rect x="210" y="60" width="270" height="70" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5" />
+  <text x="345" y="89" font-size="15" fill="#171717" text-anchor="middle">Planner</text>
+  <text x="345" y="112" font-size="13" fill="#737373" text-anchor="middle">random_page_cost = 1e300</text>
+
+  <rect x="210" y="180" width="270" height="70" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5" />
+  <text x="345" y="209" font-size="15" fill="#171717" text-anchor="middle">Buffer cache</text>
+  <text x="345" y="232" font-size="13" fill="#737373" text-anchor="middle">shared_buffers = 8MB</text>
+
+  <rect x="210" y="300" width="270" height="70" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5" />
+  <text x="345" y="329" font-size="15" fill="#171717" text-anchor="middle">I/O workers</text>
+  <text x="345" y="352" font-size="13" fill="#737373" text-anchor="middle">io_workers = 1</text>
+
+  <rect x="580" y="60" width="270" height="70" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5" />
+  <text x="715" y="89" font-size="15" fill="#171717" text-anchor="middle">Autovacuum</text>
+  <text x="715" y="112" font-size="13" fill="#737373" text-anchor="middle">autovacuum_naptime = 1</text>
+
+  <rect x="580" y="180" width="270" height="70" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5" />
+  <text x="715" y="209" font-size="15" fill="#171717" text-anchor="middle">WAL and checkpoints</text>
+  <text x="715" y="232" font-size="13" fill="#737373" text-anchor="middle">max_wal_size = 32MB</text>
+
+  <rect x="210" y="410" width="640" height="44" rx="6" fill="#fafafa" stroke="#d4d4d4" stroke-width="1.5" />
+  <text x="530" y="437" font-size="15" fill="#171717" text-anchor="middle">Disk</text>
+
+  <g stroke="#737373" stroke-width="1.5" fill="none">
+    <line x1="150" y1="95" x2="206" y2="95" marker-end="url(#g)" />
+    <line x1="345" y1="130" x2="345" y2="176" marker-end="url(#g)" />
+    <line x1="345" y1="250" x2="345" y2="296" marker-end="url(#g)" />
+    <line x1="345" y1="370" x2="345" y2="406" marker-end="url(#g)" />
+    <polyline points="580,95 530,95 530,200 484,200" marker-end="url(#g)" />
+    <line x1="480" y1="230" x2="576" y2="230" marker-end="url(#g)" />
+    <line x1="715" y1="250" x2="715" y2="406" marker-end="url(#g)" />
+  </g>
+  <text x="357" y="157" font-size="13" fill="#737373">chosen plan</text>
+  <text x="357" y="278" font-size="13" fill="#737373">cache miss</text>
+  <text x="703" y="332" font-size="13" fill="#737373" text-anchor="end">log and page writes</text>
+</svg>

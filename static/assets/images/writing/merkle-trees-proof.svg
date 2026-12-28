@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" font-family="ui-monospace, Menlo, Consolas, monospace">
+  <title>Checking a Merkle proof for c.go</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#737373" /></marker>
+    <marker id="arrow-on" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c" /></marker>
+  </defs>
+  <rect width="880" height="380" fill="#ffffff" />
+  <text x="20" y="34" font-size="14" fill="#737373" text-anchor="start">sent as the proof: three sibling hashes</text>
+  <rect x="240" y="52" width="180" height="46" rx="6" fill="#fafafa" stroke="#d4d4d4" stroke-width="1.5" />
+  <text x="330.0" y="79.5" font-size="13" fill="#171717" text-anchor="middle">hash(d.go)</text>
+  <line x1="330" y1="98" x2="330" y2="158" stroke="#a3a3a3" stroke-width="1.5" marker-end="url(#arrow)" />
+  <rect x="460" y="52" width="180" height="46" rx="6" fill="#fafafa" stroke="#d4d4d4" stroke-width="1.5" />
+  <text x="550.0" y="79.5" font-size="13" fill="#171717" text-anchor="middle">hash(a, b)</text>
+  <line x1="550" y1="98" x2="550" y2="158" stroke="#a3a3a3" stroke-width="1.5" marker-end="url(#arrow)" />
+  <rect x="680" y="52" width="180" height="46" rx="6" fill="#fafafa" stroke="#d4d4d4" stroke-width="1.5" />
+  <text x="770.0" y="79.5" font-size="13" fill="#171717" text-anchor="middle">hash(e, f, g, h)</text>
+  <line x1="770" y1="98" x2="770" y2="158" stroke="#a3a3a3" stroke-width="1.5" marker-end="url(#arrow)" />
+  <rect x="20" y="160" width="180" height="58" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5" />
+  <text x="110.0" y="184.6" font-size="13" fill="#171717" text-anchor="middle">hash(c.go)</text>
+  <text x="110.0" y="202.6" font-size="13" fill="#737373" text-anchor="middle">from the file</text>
+  <rect x="240" y="160" width="180" height="58" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5" />
+  <text x="330.0" y="184.6" font-size="13" fill="#171717" text-anchor="middle">hash(c, d)</text>
+  <text x="330.0" y="202.6" font-size="13" fill="#737373" text-anchor="middle">step 1</text>
+  <rect x="460" y="160" width="180" height="58" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5" />
+  <text x="550.0" y="184.6" font-size="13" fill="#171717" text-anchor="middle">hash(a, b, c, d)</text>
+  <text x="550.0" y="202.6" font-size="13" fill="#737373" text-anchor="middle">step 2</text>
+  <rect x="680" y="160" width="180" height="58" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5" />
+  <text x="770.0" y="184.6" font-size="13" fill="#171717" text-anchor="middle">computed root</text>
+  <text x="770.0" y="202.6" font-size="13" fill="#737373" text-anchor="middle">step 3</text>
+  <line x1="200" y1="189" x2="238" y2="189" stroke="#ea580c" stroke-width="1.5" marker-end="url(#arrow-on)" />
+  <line x1="420" y1="189" x2="458" y2="189" stroke="#ea580c" stroke-width="1.5" marker-end="url(#arrow-on)" />
+  <line x1="640" y1="189" x2="678" y2="189" stroke="#ea580c" stroke-width="1.5" marker-end="url(#arrow-on)" />
+  <text x="20" y="248" font-size="14" fill="#ea580c" text-anchor="start">computed by whoever is checking</text>
+  <line x1="770" y1="218" x2="770" y2="284" stroke="#ea580c" stroke-width="1.5" marker-end="url(#arrow-on)" />
+  <text x="758" y="256" font-size="14" fill="#171717" text-anchor="end">equal?</text>
+  <rect x="680" y="286" width="180" height="58" rx="6" fill="#fafafa" stroke="#d4d4d4" stroke-width="1.5" />
+  <text x="770.0" y="310.6" font-size="13" fill="#171717" text-anchor="middle">trusted root</text>
+  <text x="770.0" y="328.6" font-size="13" fill="#737373" text-anchor="middle">known beforehand</text>
+  <text x="20" y="320" font-size="13" fill="#737373" text-anchor="start">a.go, b.go, e.go, f.go, g.go and h.go are never sent</text>
+</svg>

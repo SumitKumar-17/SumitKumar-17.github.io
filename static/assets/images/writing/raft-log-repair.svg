@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 370" font-family="ui-monospace, Menlo, Consolas, monospace">
+  <title>Repairing a follower log that diverged at position 4</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#737373" /></marker>
+    <marker id="arrow-on" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c" /></marker>
+  </defs>
+  <rect width="880" height="370" fill="#ffffff" />
+  <text x="204" y="30" font-size="13" fill="#737373" text-anchor="middle">#1</text>
+  <text x="322" y="30" font-size="13" fill="#737373" text-anchor="middle">#2</text>
+  <text x="440" y="30" font-size="13" fill="#737373" text-anchor="middle">#3</text>
+  <text x="558" y="30" font-size="13" fill="#737373" text-anchor="middle">#4</text>
+  <text x="676" y="30" font-size="13" fill="#737373" text-anchor="middle">#5</text>
+  <text x="794" y="30" font-size="13" fill="#737373" text-anchor="middle">#6</text>
+  <text x="16" y="66" font-size="14" fill="#171717" text-anchor="start" font-weight="700">leader</text>
+  <rect x="150" y="44" width="108" height="52" rx="6" fill="#fafafa" stroke="#d4d4d4" stroke-width="1.5" />
+  <text x="204.0" y="65.5" font-size="13" fill="#171717" text-anchor="middle">x=12</text>
+  <text x="204.0" y="83.5" font-size="13" fill="#737373" text-anchor="middle">term 1</text>
+  <rect x="268" y="44" width="108" height="52" rx="6" fill="#fafafa" stroke="#d4d4d4" stroke-width="1.5" />
+  <text x="322.0" y="65.5" font-size="13" fill="#171717" text-anchor="middle">y=4</text>
+  <text x="322.0" y="83.5" font-size="13" fill="#737373" text-anchor="middle">term 1</text>
+  <rect x="386" y="44" width="108" height="52" rx="6" fill="#fafafa" stroke="#d4d4d4" stroke-width="1.5" />
+  <text x="440.0" y="65.5" font-size="13" fill="#171717" text-anchor="middle">x=23</text>
+  <text x="440.0" y="83.5" font-size="13" fill="#737373" text-anchor="middle">term 1</text>
+  <rect x="504" y="44" width="108" height="52" rx="6" fill="#fafafa" stroke="#d4d4d4" stroke-width="1.5" />
+  <text x="558.0" y="65.5" font-size="13" fill="#171717" text-anchor="middle">y=7</text>
+  <text x="558.0" y="83.5" font-size="13" fill="#737373" text-anchor="middle">term 2</text>
+  <rect x="622" y="44" width="108" height="52" rx="6" fill="#fafafa" stroke="#d4d4d4" stroke-width="1.5" />
+  <text x="676.0" y="65.5" font-size="13" fill="#171717" text-anchor="middle">z=1</text>
+  <text x="676.0" y="83.5" font-size="13" fill="#737373" text-anchor="middle">term 2</text>
+  <rect x="740" y="44" width="108" height="52" rx="6" fill="#fafafa" stroke="#d4d4d4" stroke-width="1.5" />
+  <text x="794.0" y="65.5" font-size="13" fill="#171717" text-anchor="middle">x=10</text>
+  <text x="794.0" y="83.5" font-size="13" fill="#737373" text-anchor="middle">term 3</text>
+  <text x="16" y="182" font-size="14" fill="#171717" text-anchor="start" font-weight="700">follower</text>
+  <text x="16" y="201" font-size="13" fill="#737373" text-anchor="start">before</text>
+  <rect x="150" y="160" width="108" height="52" rx="6" fill="#fafafa" stroke="#d4d4d4" stroke-width="1.5" />
+  <text x="204.0" y="181.6" font-size="13" fill="#171717" text-anchor="middle">x=12</text>
+  <text x="204.0" y="199.6" font-size="13" fill="#737373" text-anchor="middle">term 1</text>
+  <rect x="268" y="160" width="108" height="52" rx="6" fill="#fafafa" stroke="#d4d4d4" stroke-width="1.5" />
+  <text x="322.0" y="181.6" font-size="13" fill="#171717" text-anchor="middle">y=4</text>
+  <text x="322.0" y="199.6" font-size="13" fill="#737373" text-anchor="middle">term 1</text>
+  <rect x="386" y="160" width="108" height="52" rx="6" fill="#fafafa" stroke="#d4d4d4" stroke-width="1.5" />
+  <text x="440.0" y="181.6" font-size="13" fill="#171717" text-anchor="middle">x=23</text>
+  <text x="440.0" y="199.6" font-size="13" fill="#737373" text-anchor="middle">term 1</text>
+  <rect x="504" y="160" width="108" height="52" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5" />
+  <text x="558.0" y="181.6" font-size="13" fill="#171717" text-anchor="middle">x=99</text>
+  <text x="558.0" y="199.6" font-size="13" fill="#737373" text-anchor="middle">term 1</text>
+  <text x="16" y="312" font-size="14" fill="#171717" text-anchor="start" font-weight="700">follower</text>
+  <text x="16" y="331" font-size="13" fill="#737373" text-anchor="start">after</text>
+  <rect x="150" y="290" width="108" height="52" rx="6" fill="#fafafa" stroke="#d4d4d4" stroke-width="1.5" />
+  <text x="204.0" y="311.6" font-size="13" fill="#171717" text-anchor="middle">x=12</text>
+  <text x="204.0" y="329.6" font-size="13" fill="#737373" text-anchor="middle">term 1</text>
+  <rect x="268" y="290" width="108" height="52" rx="6" fill="#fafafa" stroke="#d4d4d4" stroke-width="1.5" />
+  <text x="322.0" y="311.6" font-size="13" fill="#171717" text-anchor="middle">y=4</text>
+  <text x="322.0" y="329.6" font-size="13" fill="#737373" text-anchor="middle">term 1</text>
+  <rect x="386" y="290" width="108" height="52" rx="6" fill="#fafafa" stroke="#d4d4d4" stroke-width="1.5" />
+  <text x="440.0" y="311.6" font-size="13" fill="#171717" text-anchor="middle">x=23</text>
+  <text x="440.0" y="329.6" font-size="13" fill="#737373" text-anchor="middle">term 1</text>
+  <rect x="504" y="290" width="108" height="52" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5" />
+  <text x="558.0" y="311.6" font-size="13" fill="#171717" text-anchor="middle">y=7</text>
+  <text x="558.0" y="329.6" font-size="13" fill="#737373" text-anchor="middle">term 2</text>
+  <rect x="622" y="290" width="108" height="52" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5" />
+  <text x="676.0" y="311.6" font-size="13" fill="#171717" text-anchor="middle">z=1</text>
+  <text x="676.0" y="329.6" font-size="13" fill="#737373" text-anchor="middle">term 2</text>
+  <rect x="740" y="290" width="108" height="52" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5" />
+  <text x="794.0" y="311.6" font-size="13" fill="#171717" text-anchor="middle">x=10</text>
+  <text x="794.0" y="329.6" font-size="13" fill="#737373" text-anchor="middle">term 3</text>
+  <line x1="440" y1="96" x2="440" y2="158" stroke="#a3a3a3" stroke-width="1.5" marker-end="url(#arrow)" />
+  <text x="428" y="132" font-size="13" fill="#737373" text-anchor="end">#3 matches: same term</text>
+  <line x1="558" y1="96" x2="558" y2="158" stroke="#ea580c" stroke-width="1.5" marker-end="url(#arrow-on)" />
+  <text x="570" y="132" font-size="13" fill="#ea580c" text-anchor="start">#4 differs: term 2, term 1</text>
+  <line x1="558" y1="212" x2="558" y2="288" stroke="#ea580c" stroke-width="1.5" marker-end="url(#arrow-on)" />
+  <text x="570" y="254" font-size="13" fill="#ea580c" text-anchor="start">x=99 dropped, #4 to #6 sent</text>
+</svg>

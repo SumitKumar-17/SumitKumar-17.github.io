@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 370" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" fill="#171717">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker></defs>
+  <rect width="880" height="370" fill="#ffffff"/>
+  <text x="30" y="36" font-size="16" font-weight="700">One edit has to travel through both caches</text>
+  <g font-size="13" fill="#737373"><text x="30" y="70">source of truth</text><text x="310" y="70">vector index, by chunk_id</text><text x="610" y="70">answer cache, by question</text></g>
+  <rect x="30" y="140" width="200" height="70" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="130" y="170" text-anchor="middle">refund-policy</text><text x="130" y="192" text-anchor="middle" font-size="13" fill="#737373">30 days to 14 days</text>
+  <rect x="310" y="85" width="220" height="50" rx="6" fill="#fafafa" stroke="#d4d4d4" stroke-width="1.5"/>
+  <text x="420" y="115" text-anchor="middle">refund-policy#0</text>
+  <rect x="310" y="150" width="220" height="50" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="420" y="172" text-anchor="middle">refund-policy#1</text><text x="420" y="190" text-anchor="middle" font-size="13" fill="#737373">new hash</text>
+  <rect x="310" y="215" width="220" height="50" rx="6" fill="#fafafa" stroke="#d4d4d4" stroke-width="1.5"/>
+  <text x="420" y="245" text-anchor="middle">billing-faq#4</text>
+  <rect x="610" y="85" width="240" height="66" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="730" y="112" text-anchor="middle">"refund window?"</text><text x="730" y="134" text-anchor="middle" font-size="13" fill="#737373">used #1: drop it</text>
+  <rect x="610" y="165" width="240" height="66" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="730" y="192" text-anchor="middle">"money back when?"</text><text x="730" y="214" text-anchor="middle" font-size="13" fill="#737373">used #0, #1: drop it</text>
+  <rect x="610" y="245" width="240" height="66" rx="6" fill="#fafafa" stroke="#d4d4d4" stroke-width="1.5"/>
+  <text x="730" y="272" text-anchor="middle">"change my card?"</text><text x="730" y="294" text-anchor="middle" font-size="13" fill="#737373">used faq#4: keep it</text>
+  <g fill="none" stroke="#ea580c" stroke-width="1.5"><path d="M230,175 H308" marker-end="url(#a)"/><path d="M530,170 L608,120" marker-end="url(#a)"/><path d="M530,180 L608,197" marker-end="url(#a)"/></g>
+  <text x="30" y="346" font-size="13" fill="#737373">The second hop exists only if each answer recorded the chunks it was built from.</text>
+</svg>
