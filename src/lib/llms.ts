@@ -1,3 +1,4 @@
+import oss from "$lib/oss.json";
 import { SITE_NAME, SITE_URL } from "$lib/site";
 import { formatTime, isVisible } from "$lib/utils";
 
@@ -43,6 +44,20 @@ export const projects = () =>
 const hasOssPage =
   Object.keys(import.meta.glob("../routes/oss/+page.svelte")).length > 0;
 
+// Generated from the same snapshot as /oss, most merged pull requests first.
+function openSource(): string {
+  const byOrg = new Map<string, number>();
+  for (const pull of oss.merged) {
+    byOrg.set(pull.org, (byOrg.get(pull.org) ?? 0) + 1);
+  }
+  const merged = [...byOrg]
+    .sort((a, b) => b[1] - a[1])
+    .map(([org, count]) => `${org} (${count})`)
+    .join(", ");
+
+  return `${oss.merged.length} merged pull requests in ${merged}. ${oss.open.length} more are in review. Full list with links: ${SITE_URL}/oss`;
+}
+
 // Hand-maintained facts. Keep in sync with the resume page
 // (src/routes/resume/+page.svelte); posts and projects below are generated.
 const SUMMARY = `${SITE_NAME} is a final-year dual-degree (B.Tech + M.Tech) Computer Science and Engineering student at IIT Kharagpur who builds systems software: databases, filesystems, sandboxes, compilers, and backend infrastructure.`;
@@ -67,7 +82,7 @@ const ABOUT = `## About
 
 ## Open source
 
-Merged pull requests in NixOS/nixpkgs, supabase/supabase-js, supabase/etl, PeerDB-io/peerdb, ubicloud/ubicloud, and livekit/livekit.
+${openSource()}
 
 ## Contact
 
