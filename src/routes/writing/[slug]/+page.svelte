@@ -1,6 +1,7 @@
 <script lang="ts">
   import Seo from "$lib/components/Seo.svelte";
   import Markdown from "$lib/components/Markdown.svelte";
+  import Contents from "../Contents.svelte";
   import { formatTime } from "$lib/utils";
   import type { PageData } from "./$types";
 
@@ -29,5 +30,6 @@
     {formatTime("%B %-d, %Y", post.date)}
   </p>
 
+  <Contents source={post.content} />
   <Markdown source={post.content} />
 </section>

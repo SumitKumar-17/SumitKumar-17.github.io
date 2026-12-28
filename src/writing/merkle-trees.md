@@ -2,120 +2,94 @@
 title: "Merkle Trees, or How to Diff Two Trees Without Looking at Most of Them"
 date: 2026-11-25
 topic: Technology
-lead:
-  Cursor's writeup on secure codebase indexing sent me down a rabbit hole - one
-  data structure turns "did anything change" from an O(n) question into an O(log
-  n) one, and I'd been quietly relying on a version of it in my own project
-  without ever naming it.
+lead: >-
+  How do you find the one file that changed among 50,000, without comparing all
+  of them? Build the answer step by step and you get a Merkle tree.
 ---
 
-I was reading Cursor's blog post on
-[secure codebase indexing](https://cursor.com/blog/secure-codebase-indexing).
-They build a searchable index of your codebase so the agent can actually find
-things, and a repo with tens of thousands of files can take hours to index from
-scratch. Their fix for the common case - you already indexed this codebase
-yesterday, or a teammate already indexed the one you just cloned - comes down to
-one line: "The Merkle tree features a cryptographic hash of every file, along
-with hashes of each folder that are based on the hashes of its children." That's
-the whole trick. I'd used the shape of this idea before without ever calling it
-by name, so I actually sat down and worked through why it's the right shape.
+You have a folder of code on your laptop and a copy of it on a server. You edit
+one file. The server needs to find out which one.
 
-## The idea
+## Attempt 1: send everything
 
-A Merkle tree is a hash tree: hash every piece of data at the bottom (a file, a
-chunk, a record), then hash _those hashes_ together in pairs going up, and keep
-going until there's a single hash left at the top - the root. The root is a
-fingerprint of everything underneath it. Change one byte in one file fifty
-thousand files deep, and the root changes. Don't change anything, and the root
-doesn't.
+Upload the whole folder again. It works, and it is absurd for one changed file.
 
-That alone isn't interesting - a single SHA-256 over the whole repo would also
-change if anything changed. The interesting part is what happens when two roots
-_don't_ match and you need to find out what's different:
+## Attempt 2: send a fingerprint of each file
+
+A **hash** is a short fingerprint of some data. Change one byte and the hash
+changes. So send the server a list of file names and hashes, and let it compare.
+
+Much better. But the list itself grows with the project. Cursor, the AI code
+editor, puts a number on it in their post on
+[secure codebase indexing](https://cursor.com/blog/secure-codebase-indexing):
+"In a workspace with fifty thousand files, just the filenames and SHA-256 hashes
+add up to roughly 3.2 MB."
+
+That is 3.2 MB on every sync, even when nothing changed.
+
+## Attempt 3: one fingerprint for everything
+
+Hash all the files together into a single value. If it matches the server's,
+nothing changed and you are done. A few bytes.
+
+But if it doesn't match, you have no idea which file is different. You are back
+to sending the list.
+
+## Attempt 4: fingerprints of fingerprints
+
+Take both ideas. Hash each file. Then hash those hashes in pairs. Then hash the
+results in pairs, and keep going until one hash is left.
+
+That last one is the **root**. This structure is a **Merkle tree**.
 
 ![A Merkle tree over 8 files. Editing one file (c.go) only recomputes its own hash and the three ancestors on its path to the root, shown in orange. Verifying that edit against the root only needs the three sibling hashes marked in blue - not the other five files.](/assets/images/writing/merkle-tree.svg)
 
-Editing `c.go` changes exactly one leaf hash, and exactly the hashes of its
-ancestors on the way to the root - in an 8-file tree, that's 3 recomputed hashes
-out of 11 total, not all 11. Cursor's post puts the general version of this
-plainly: "Small client-side edits change only the hashes of the edited file
-itself and the hashes of the parent directories up to the root of the codebase."
-For a tree over N leaves, that's O(log N) hashes touched per edit, no matter how
-large N gets. Compare two roots, see they differ, then walk down only into the
-subtrees whose hashes disagree - you find every changed file while touching a
-number of nodes proportional to the number of _changes_, not the number of
-_files_. Their post calls this walking "only the branches where hashes differ,"
-which is the whole payoff in one phrase.
+Now compare roots. If they match, stop. If not, look at the two hashes under the
+root and follow only the one that differs. Repeat until you reach a file.
 
-## What that buys you in practice
+Cursor's post describes exactly this for folders: each folder's hash is built
+from the hashes of what is inside it.
 
-Cursor's numbers, specifically for the case of a new teammate reusing someone
-else's existing index instead of building one from scratch: median
-time-to-first-query drops from 7.87 seconds to 525 milliseconds, p90 goes from
-2.82 minutes to 1.87 seconds, and p99 goes from 4.03 hours down to 21 seconds.
-The tree itself isn't what makes that reuse possible - a separate similarity
-hash is what finds which teammate's index to borrow - but the tree is what lets
-the client prove, after borrowing it, exactly which files its copy agrees with
-and which it doesn't, without re-sending file contents to find out.
+## What an edit costs
 
-The bandwidth argument is the more intuitive one: "In a workspace with fifty
-thousand files, just the filenames and SHA-256 hashes add up to roughly 3.2
-MB" - and that's the cost of listing everything flatly, which is what you'd
-otherwise resend on every sync to let the server figure out what changed. The
-tree replaces "resend the full listing, every time" with "resend the parts of
-the tree that actually moved."
+Edit `c.go`. Its hash changes. So does its parent's, and its grandparent's, up
+to the root. Nothing else moves.
 
-## Proving you have a file, without sending it
+With 8 files the tree has 15 hashes, and one edit changes 4 of them: the file
+and the three above it. With a million files it is about 21.
 
-The part of Cursor's design I found genuinely clever is the one for privacy, not
-performance. When your client wants to borrow a teammate's index as a starting
-point, the server can't just hand over search results for files you don't
-actually have - that would leak code you have no business seeing. Their fix:
-"Each node in the tree is a cryptographic hash of the content beneath it. You
-can only compute that hash if you have the file." Your client uploads its Merkle
-tree (just hashes, not contents), and the server checks every search result's
-path against your tree before returning it: "If the client can't prove it has a
-file, the result is dropped." You get a tree of hashes in, a provable subset of
-results out, and the server never needed your actual file contents to make that
-call. That's a Merkle proof doing access control, not just change detection -
-same data structure, different job.
+So the work grows with the number of **changes**, not the number of **files**.
 
-The post doesn't spell out the hash function for internal nodes or the exact
-byte layout, so I won't pretend I know Cursor's implementation precisely. What's
-below is my own version of the same idea, built to understand it, not a
-reproduction of theirs.
+## What it bought Cursor
 
-## You've probably already met this idea
+Cursor builds a search index of your code, which can take hours for a big
+repository. When a teammate has already indexed the same code, you can start
+from theirs.
 
-If you've ever run `git status` and wondered why it's fast even on a huge repo:
-a Git commit is a hash of a tree object, which is a hash of blob hashes and
-other tree hashes, all the way down. Two commits with an identical subdirectory
-point at the literal same tree hash, so Git never has to look inside it to know
-nothing changed there. It's a Merkle tree wearing different clothes.
+With that, they report the median time to your first query falling from 7.87
+seconds to 525 milliseconds. At the 99th percentile it falls from 4.03 hours to
+21 seconds.
 
-I'd actually leaned on the same idea already, before reading Cursor's post,
-without putting a name to it: [TimeFS](/projects/timefs), the versioned
-filesystem I built, stores every object - blob, file, tree, commit - named by
-its BLAKE3 hash, with only the tiny mutable refs pointing into that immutable
-graph. A snapshot there is cheap for exactly the same reason Cursor's sync is
-cheap: unchanged subtrees share a hash with the previous commit, so nothing
-underneath them needs to be touched, read, or resent. Same shape, two unrelated
-reasons to want it - one for not re-uploading a codebase, one for not re-copying
-a filesystem.
+A different hash, a similarity hash, finds which teammate's index to borrow. The
+Merkle tree then shows which of your files match it.
 
-Past that, it's the same primitive behind Certificate Transparency logs (prove a
-certificate is in a public log without downloading the whole log), BitTorrent
-and IPFS (address content by its hash and verify each chunk as it arrives),
-DynamoDB-style anti-entropy repair between replicas (compare subtree hashes
-instead of every key), and the block headers in Bitcoin (an SPV client verifies
-one transaction against a block without downloading the whole block).
+## Proving you have a file
 
-## Building one
+Borrowing an index raises a problem. What stops the server from showing you
+search results for code you don't have?
 
-Here's a small, complete version in Go: build a tree over a list of byte slices,
-get the root, generate a proof that one leaf belongs under that root, and verify
-that proof using only the leaf, the proof, and the root - no access to the rest
-of the tree required.
+The tree solves that too. In Cursor's words: "You can only compute that hash if
+you have the file." Your editor uploads its tree, hashes only, and the server
+drops any result your tree can't back up.
+
+Their post doesn't give the exact hashing details, so the code below is my own
+version of the idea, not theirs.
+
+## Build one
+
+This Go program builds a tree, returns its root, and makes a **proof** that one
+item belongs to it. Checking the proof needs only the item, a few sibling hashes
+and the root.
 
 ```go
 package main
@@ -197,43 +171,43 @@ func VerifyProof(leaf []byte, proof []ProofStep, root []byte) bool {
 }
 ```
 
-I ran this against a 5-file tree before trusting it enough to write about it.
-Every real leaf verifies against the root; a tampered leaf doesn't; and editing
-one of the five files changes exactly 4 of the 11 total node hashes in the
-tree - one per level, the edited leaf's ancestor chain, nothing else. That last
-check is the whole blog post, reduced to one assertion.
+I ran it on a tree of 5 files. Every real file passes, a changed one fails, and
+editing one file changes 4 of the 11 hashes.
 
-## Two ways to get this wrong
+## Two ways to get it wrong
 
-**Hashing leaves and internal nodes the same way is a real vulnerability, not
-just untidy code.** If `hash(leaf)` and `hash(left + right)` can collide -
-meaning some pair of child hashes happens to equal some single leaf's raw
-bytes - an attacker can forge a leaf that verifies as an internal node, or vice
-versa. This is exactly why my `leafHash` and `nodeHash` above prefix their input
-with a different constant byte (`0x00` vs `0x01`) before hashing: it's the fix
-RFC 6962 (Certificate Transparency) uses for the same reason, and it's cheap
-enough that there's no excuse to skip it. Bitcoin's original tree didn't do this
-consistently for its odd-leaf duplication case, which is exactly the class of
-bug behind CVE-2012-2459.
+**Hashing files and pairs the same way.** A pair of child hashes is just bytes.
+Someone could hand you those bytes and claim they are a file, and the root would
+still match. The code prevents this by putting `0x00` in front of a file and
+`0x01` in front of a pair before hashing. Certificate Transparency
+([RFC 6962](https://datatracker.ietf.org/doc/html/rfc6962)) does the same.
 
-**The two sides have to agree on leaf order, or they'll compute different roots
-for identical content.** A Merkle tree has no notion of "the file called `c.go`"
-baked into it - it only knows "leaf index 2." If the client sorts files one way
-and the server sorts them another, their roots will never match even when every
-file is byte-identical, and you'll spend a while debugging a "diff" that's
-actually just a canonicalization bug. File paths give you a natural, stable sort
-key for exactly this reason.
+A related mistake hit Bitcoin. Its tree copies the last item when a level has an
+odd count, so two different transaction lists can produce the same root. That is
+CVE-2012-2459. The code above moves the odd item up unchanged instead.
 
-Merkle trees aren't a clever trick so much as a direct consequence of one fact:
-a hash is cheap to produce and nearly free to compare, and if you nest them the
-cheapness and the free comparison both carry up every level, all the way to a
-single number that stands in for everything beneath it.
+**Disagreeing on order.** The tree knows "item 2", not "`c.go`". If your machine
+and the server sort files differently, the roots never match, even when every
+file is identical. Sorting by path fixes it.
 
-Sources: Cursor's
+## You have met this before
+
+Git works this way. A commit points to a tree, which holds the hashes of files
+and other trees. Two commits with the same folder share one tree hash, so Git
+can skip it.
+
+[TimeFS](/projects/timefs), a filesystem I built, does it too. Every file,
+folder and commit is stored under its BLAKE3 hash, so a snapshot reuses
+everything that didn't change.
+
+The same idea appears in Certificate Transparency logs, BitTorrent, IPFS,
+replica repair in Amazon's Dynamo design, and Bitcoin blocks.
+
+## Sources
+
+Cursor's
 [secure codebase indexing](https://cursor.com/blog/secure-codebase-indexing)
-post, which started this; Ralph Merkle's original 1979 patent,
+post, which started this. Ralph Merkle's 1979 patent,
 ["Method of providing digital signatures"](https://patents.google.com/patent/US4309569A/en),
-where the tree comes from; and
-[RFC 6962](https://datatracker.ietf.org/doc/html/rfc6962) (Certificate
-Transparency), which is where the leaf/node domain-separation fix above comes
-from.
+where the tree comes from. And
+[RFC 6962](https://datatracker.ietf.org/doc/html/rfc6962).
