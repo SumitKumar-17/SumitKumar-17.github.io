@@ -64,7 +64,7 @@
 
     <p>
       I like working on <em>systems</em> - databases, compilers, distributed systems,
-      GPU and AI infra and other lots of things. I have a habit of turning ordinary
+      GPU and AI infra and other lots of other things. I have a habit of turning ordinary
       course assignments, or a small tool I needed, into projects I get way too invested
       in.
     </p>
