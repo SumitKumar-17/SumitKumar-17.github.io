@@ -27,6 +27,17 @@
 <svelte:window bind:scrollY />
 
 {#if headings.length >= 3}
+  <!-- Narrow windows: one collapsed line, so the post starts straight away. -->
+  <details class="toc-inline">
+    <summary>On this page</summary>
+    <ul>
+      {#each headings as heading}
+        <li><a href="#{heading.id}">{heading.text}</a></li>
+      {/each}
+    </ul>
+  </details>
+
+  <!-- Wide windows: a side column that follows the reading position. -->
   <nav class="toc" aria-label="Table of contents">
     <p class="text-black font-semibold mb-2">On this page</p>
     <ul>
@@ -47,9 +58,24 @@
 <style lang="postcss">
   @reference "../../app.css";
 
-  /* A box above the post, or a side column when the window is wide enough. */
+  .toc-inline {
+    @apply mb-8 text-sm border-b border-neutral-200 pb-3;
+  }
+
+  .toc-inline summary {
+    @apply cursor-pointer font-medium text-neutral-500 hover:text-black;
+  }
+
+  .toc-inline ul {
+    @apply mt-2;
+  }
+
+  .toc-inline a {
+    @apply block py-1 text-neutral-500 hover:text-black;
+  }
+
   .toc {
-    @apply mb-8 rounded-lg border border-neutral-200 p-4 text-sm;
+    @apply hidden;
   }
 
   .toc a {
@@ -61,10 +87,16 @@
     @apply border-neutral-900 text-black font-medium;
   }
 
-  @media (min-width: 1280px) {
+  /* The margin beside the 48rem column is wide enough from here up. */
+  @media (min-width: 1152px) {
+    .toc-inline {
+      @apply hidden;
+    }
+
     .toc {
-      @apply fixed top-32 w-60 m-0 border-0 rounded-none p-0 overflow-y-auto;
-      left: calc(50% + 24rem + 1rem);
+      @apply block fixed top-32 text-sm overflow-y-auto;
+      left: calc(50% + 24rem);
+      width: 11.5rem;
       max-height: calc(100vh - 12rem);
     }
   }
