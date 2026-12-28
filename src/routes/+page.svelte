@@ -52,17 +52,19 @@
     <p>
       I'm in my final year of the dual degree (B.Tech + M.Tech) program in <a
         class="link"
-        href="/resume">Computer Science and Engineering</a
+        href="/resume"
       >
+        Computer Science and Engineering
+      </a>
       at the
-      <a class="link" href="https://www.iitkgp.ac.in/"
-        >Indian Institute of Technology, Kharagpur</a
-      >.
+      <a class="link" href="https://www.iitkgp.ac.in/">
+        Indian Institute of Technology, Kharagpur
+      </a>.
     </p>
 
     <p>
       I like working on <em>systems</em> - databases, compilers, distributed systems,
-      GPU and AI infra, and the Linux kernel - and I have a habit of turning ordinary
+      GPU and AI infra and other lots of things. I have a habit of turning ordinary
       course assignments, or a small tool I needed, into projects I get way too invested
       in.
     </p>
@@ -94,26 +96,27 @@
   <div class="space-y-2">
     <p class="text-black font-semibold">Open source</p>
     <p>
-      I send patches to some open source repos in my free time  such as FFmpeg, ClickHouse, LiveKit, Ubicloud, Supabase.
+      I send patches to some open source repos in my free time such as FFmpeg,
+      ClickHouse, LiveKit, Ubicloud, Supabase.
       <a class="link" href="/oss">Check them out</a>.
     </p>
   </div>
 
   <div class="space-y-5">
     <p>
-      I've interned at <a class="link" href="https://www.atlassian.com/"
-        >Atlassian</a
-      >, <a class="link" href="https://paralleldots.com/">ParallelDots</a>,
+      I've interned at <a class="link" href="https://www.atlassian.com/">
+        Atlassian
+      </a>, <a class="link" href="https://paralleldots.com/">ParallelDots</a>,
       <a class="link" href="https://qficapital.in/">QFI Capital</a>, and
       <a class="link" href="https://autonmis.com/">Autonmis</a>.
     </p>
 
     <p>
       I'm also a developer for
-      <a class="link" href="https://www.instagram.com/iitkgp.springfest/"
-        >Spring Fest</a
-      >, IIT Kharagpur's annual cultural festival - one of the student-run
-      technical societies, not a course or a job, where I help build and scale
+      <a class="link" href="https://www.instagram.com/iitkgp.springfest/">
+        Spring Fest
+      </a>, IIT Kharagpur's annual cultural festival - one of the student-run
+      cultural societies, not a course or a job, where I help build and scale
       the platform that actually runs the fest: registrations, ticketing,
       payments, and event access for tens of thousands of attendees.
     </p>
