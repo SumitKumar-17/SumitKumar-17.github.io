@@ -32,6 +32,8 @@ const CO_AUTHORED = [
 // Why a PR was closed, taken from its discussion. New closed PRs show no
 // reason until one is added here.
 const CLOSED_REASONS = {
+  "FFmpeg/FFmpeg#27317":
+    "A maintainer raised a pull request for this, so I closed mine.",
   "FFmpeg/FFmpeg#27316":
     "Duplicate of #27301 for the same overflow, so I closed mine.",
   "FFmpeg/FFmpeg#27338":

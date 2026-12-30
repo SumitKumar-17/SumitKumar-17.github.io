@@ -1,6 +1,110 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2027-01-02",
   "merged": [
+    {
+      "org": "ClickHouse",
+      "repo": "ClickHouse/pg_clickhouse",
+      "number": 656,
+      "title": "Give date and uuid constants their type where needed",
+      "url": "https://github.com/ClickHouse/pg_clickhouse/pull/656",
+      "date": "2027-01-01"
+    },
+    {
+      "org": "ClickHouse",
+      "repo": "ClickHouse/pg_clickhouse",
+      "number": 655,
+      "title": "Fix pushdown of LIKE patterns with backslashes",
+      "url": "https://github.com/ClickHouse/pg_clickhouse/pull/655",
+      "date": "2027-01-01"
+    },
+    {
+      "org": "ClickHouse",
+      "repo": "ClickHouse/pg_clickhouse",
+      "number": 654,
+      "title": "Return NULL from aggregates where Postgres does",
+      "url": "https://github.com/ClickHouse/pg_clickhouse/pull/654",
+      "date": "2027-01-01"
+    },
+    {
+      "org": "FFmpeg",
+      "repo": "FFmpeg/FFmpeg",
+      "number": 27453,
+      "title": "avcodec/eac3dec: use the default band structures until they are sent",
+      "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/27453",
+      "date": "2026-12-31"
+    },
+    {
+      "org": "ClickHouse",
+      "repo": "ClickHouse/pg_clickhouse",
+      "number": 653,
+      "title": "Don't push down window functions under DISTINCT",
+      "url": "https://github.com/ClickHouse/pg_clickhouse/pull/653",
+      "date": "2026-12-31"
+    },
+    {
+      "org": "ClickHouse",
+      "repo": "ClickHouse/pg_clickhouse",
+      "number": 651,
+      "title": "Send a join on the inner side as a subquery",
+      "url": "https://github.com/ClickHouse/pg_clickhouse/pull/651",
+      "date": "2026-12-31"
+    },
+    {
+      "org": "ClickHouse",
+      "repo": "ClickHouse/pg_clickhouse",
+      "number": 650,
+      "title": "Fix pushdown of timestamp arrays",
+      "url": "https://github.com/ClickHouse/pg_clickhouse/pull/650",
+      "date": "2026-12-31"
+    },
+    {
+      "org": "ClickHouse",
+      "repo": "ClickHouse/pg_clickhouse",
+      "number": 642,
+      "title": "Fix CASE on a boolean value",
+      "url": "https://github.com/ClickHouse/pg_clickhouse/pull/642",
+      "date": "2026-12-30"
+    },
+    {
+      "org": "ClickHouse",
+      "repo": "ClickHouse/pg_clickhouse",
+      "number": 641,
+      "title": "Send the FILTER condition of string_agg",
+      "url": "https://github.com/ClickHouse/pg_clickhouse/pull/641",
+      "date": "2026-12-30"
+    },
+    {
+      "org": "ClickHouse",
+      "repo": "ClickHouse/pg_clickhouse",
+      "number": 639,
+      "title": "Fix two session_settings parsing bugs",
+      "url": "https://github.com/ClickHouse/pg_clickhouse/pull/639",
+      "date": "2026-12-30"
+    },
+    {
+      "org": "ClickHouse",
+      "repo": "ClickHouse/pg_clickhouse",
+      "number": 638,
+      "title": "Don't require a user mapping for EXPLAIN",
+      "url": "https://github.com/ClickHouse/pg_clickhouse/pull/638",
+      "date": "2026-12-30"
+    },
+    {
+      "org": "ClickHouse",
+      "repo": "ClickHouse/pg_clickhouse",
+      "number": 637,
+      "title": "Allow UPDATE and DELETE with an always-false condition",
+      "url": "https://github.com/ClickHouse/pg_clickhouse/pull/637",
+      "date": "2026-12-30"
+    },
+    {
+      "org": "FFmpeg",
+      "repo": "FFmpeg/FFmpeg",
+      "number": 27201,
+      "title": "avcodec/fflcms2: fix testramp entry 6",
+      "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/27201",
+      "date": "2026-12-28"
+    },
     {
       "org": "FFmpeg",
       "repo": "FFmpeg/FFmpeg",
@@ -165,6 +269,46 @@
   ],
   "open": [
     {
+      "org": "ClickHouse",
+      "repo": "ClickHouse/pg_clickhouse",
+      "number": 658,
+      "title": "Allow row locks on parents of foreign tables",
+      "url": "https://github.com/ClickHouse/pg_clickhouse/pull/658",
+      "date": "2027-01-01"
+    },
+    {
+      "org": "ClickHouse",
+      "repo": "ClickHouse/pg_clickhouse",
+      "number": 657,
+      "title": "Let regex operators match a newline",
+      "url": "https://github.com/ClickHouse/pg_clickhouse/pull/657",
+      "date": "2027-01-01"
+    },
+    {
+      "org": "ClickHouse",
+      "repo": "ClickHouse/pg_clickhouse",
+      "number": 652,
+      "title": "Fix pushed-down correlated subqueries with count",
+      "url": "https://github.com/ClickHouse/pg_clickhouse/pull/652",
+      "date": "2026-12-31"
+    },
+    {
+      "org": "FFmpeg",
+      "repo": "FFmpeg/FFmpeg",
+      "number": 27454,
+      "title": "avformat/mov: apply the edit list to the start timecode",
+      "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/27454",
+      "date": "2026-12-30"
+    },
+    {
+      "org": "Apache",
+      "repo": "apache/datafusion-sqlparser-rs",
+      "number": 3196,
+      "title": "Generic: Quote the pattern when displaying SHOW ... ILIKE",
+      "url": "https://github.com/apache/datafusion-sqlparser-rs/pull/3196",
+      "date": "2026-12-30"
+    },
+    {
       "org": "FFmpeg",
       "repo": "FFmpeg/FFmpeg",
       "number": 27322,
@@ -221,51 +365,11 @@
       "date": "2026-12-26"
     },
     {
-      "org": "ClickHouse",
-      "repo": "ClickHouse/pg_clickhouse",
-      "number": 642,
-      "title": "Fix CASE on a boolean value",
-      "url": "https://github.com/ClickHouse/pg_clickhouse/pull/642",
-      "date": "2026-12-26"
-    },
-    {
-      "org": "ClickHouse",
-      "repo": "ClickHouse/pg_clickhouse",
-      "number": 641,
-      "title": "Send the FILTER condition of string_agg",
-      "url": "https://github.com/ClickHouse/pg_clickhouse/pull/641",
-      "date": "2026-12-26"
-    },
-    {
       "org": "Git",
       "repo": "gitgitgadget/git",
       "number": 2397,
       "title": "rm: avoid rereading trees for every path",
       "url": "https://github.com/gitgitgadget/git/pull/2397",
-      "date": "2026-12-25"
-    },
-    {
-      "org": "ClickHouse",
-      "repo": "ClickHouse/pg_clickhouse",
-      "number": 639,
-      "title": "Fix two session_settings parsing bugs",
-      "url": "https://github.com/ClickHouse/pg_clickhouse/pull/639",
-      "date": "2026-12-25"
-    },
-    {
-      "org": "ClickHouse",
-      "repo": "ClickHouse/pg_clickhouse",
-      "number": 638,
-      "title": "Don't require a user mapping for EXPLAIN",
-      "url": "https://github.com/ClickHouse/pg_clickhouse/pull/638",
-      "date": "2026-12-25"
-    },
-    {
-      "org": "ClickHouse",
-      "repo": "ClickHouse/pg_clickhouse",
-      "number": 637,
-      "title": "Allow UPDATE and DELETE with an always-false condition",
-      "url": "https://github.com/ClickHouse/pg_clickhouse/pull/637",
       "date": "2026-12-25"
     },
     {
@@ -290,14 +394,6 @@
       "number": 27203,
       "title": "fftools/ffmpeg_mux_init: fix swapped arguments to sch_mux_stream_buffering()",
       "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/27203",
-      "date": "2026-12-24"
-    },
-    {
-      "org": "FFmpeg",
-      "repo": "FFmpeg/FFmpeg",
-      "number": 27201,
-      "title": "avcodec/fflcms2: fix testramp entry 6",
-      "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/27201",
       "date": "2026-12-24"
     },
     {
